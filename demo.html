@@ -161,16 +161,18 @@
   .inl { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-mid); font-weight: 500; }
   .inl:hover { border-bottom-color: var(--accent); }
   .school { padding-top: 2rem; }
-  .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 640px; margin: 1.5rem 0 0.5rem; }
-  .ex { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1rem 1.1rem; text-align: center; cursor: pointer; font: inherit; color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .ex:hover { border-color: var(--accent-mid); box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
-  .ex-ph { position: relative; margin: 0 auto 0.9rem; overflow: hidden; }
-  .ex-ph .phone { position: absolute; top: 0; left: 0; box-shadow: 0 0 0 2px #2d3140, 0 8px 20px rgba(0,0,0,.2); }
+  .crm-head { text-align: center; } .crm-head p { margin-left: auto; margin-right: auto; max-width: 640px; }
+  .ex-grid { display: flex; justify-content: center; gap: 4rem; margin: 2.5rem 0 0.5rem; }
+  .ex { flex: 0 1 300px; min-width: 0; background: none; border: 0; padding: 0; text-align: center; cursor: pointer; font: inherit; color: inherit; }
+  .ex-ph { position: relative; margin: 0 auto 1.1rem; transition: transform .2s; }
+  .ex:hover .ex-ph { transform: translateY(-6px); }
+  .ex-ph .phone { position: absolute; top: 0; left: 0; box-shadow: 0 0 0 2px #2d3140, 0 14px 34px rgba(0,0,0,.22); }
   .ex-ph iframe { pointer-events: none; }
-  .ex b { display: block; font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; line-height: 1.2; }
-  .ex span { display: block; font-size: 0.78rem; color: var(--gray); margin-top: 0.25rem; }
-  .ex i { display: inline-block; margin-top: 0.7rem; font-style: normal; font-size: 0.82rem; font-weight: 500; color: var(--accent); }
-  .ex-note { margin-top: 1rem; }
+  .ex b { display: block; font-family: 'DM Serif Display', serif; font-size: 1.4rem; font-weight: 400; line-height: 1.2; }
+  .ex span { display: block; font-size: 0.85rem; color: var(--gray); margin: 0.3rem auto 0; max-width: 240px; }
+  .ex i { display: inline-block; margin-top: 0.9rem; padding: 0.5rem 1.2rem; border: 1px solid var(--accent-mid); border-radius: 999px; background: var(--accent-light); font-style: normal; font-size: 0.85rem; font-weight: 500; color: var(--accent); }
+  .ex:hover i { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ex-note { text-align: center; margin: 1.5rem auto 0 !important; max-width: 520px !important; }
   .mdl { position: fixed; inset: 0; z-index: 200; background: rgba(15,18,28,.62); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 1.5rem 1rem; }
   .mdl[hidden] { display: none; }
   .mdl-box { position: relative; background: var(--white); border-radius: 12px; max-width: 880px; width: 100%; padding: 2rem 1.75rem 1.75rem; margin: auto; }
@@ -182,7 +184,7 @@
   .mdl-text li { margin-bottom: 0.3rem; }
   .mdl-text .small { font-size: 0.85rem; color: var(--gray); }
   body.mdl-open { overflow: hidden; }
-  @media (max-width: 860px) { .mdl-grid { grid-template-columns: minmax(0, 1fr); } .mdl-box { padding: 3rem 1rem 1.25rem; } .ex-grid { gap: 0.75rem; } .ex { padding: 0.7rem 0.5rem 0.9rem; } .ex b { font-size: 1.05rem; } }
+  @media (max-width: 860px) { .mdl-grid { grid-template-columns: minmax(0, 1fr); } .mdl-box { padding: 3rem 1rem 1.25rem; } .ex-grid { gap: 0.9rem; } .ex b { font-size: 1.05rem; } .ex span { font-size: 0.75rem; } .ex i { padding: 0.4rem 0.8rem; font-size: 0.78rem; } }
 
   .flow { display: grid; grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.5fr); gap: 1.25rem; align-items: start; }
   .flow-arrow { position: sticky; top: 6rem; align-self: start; margin-top: 3rem; }
@@ -613,9 +615,9 @@ function renderCrm() {
 }
 function fitPreviews() {
   document.querySelectorAll('.ex-ph').forEach(box => {
-    const w = box.parentElement.clientWidth - (window.innerWidth <= 860 ? 16 : 32);
+    const w = box.parentElement.clientWidth;
     if (w <= 0) return;
-    const k = Math.min(0.55, w / 380);
+    const k = Math.min(0.72, w / 380);
     box.style.width = (380 * k) + 'px'; box.style.height = (760 * k) + 'px';
     box.firstElementChild.style.transform = 'scale(' + k + ')';
   });
