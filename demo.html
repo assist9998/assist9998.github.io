@@ -161,18 +161,28 @@
   .inl { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-mid); font-weight: 500; }
   .inl:hover { border-bottom-color: var(--accent); }
   .school { padding-top: 2rem; }
-  .crm-grid { grid-template-columns: 1fr 380px; grid-template-areas: "head phone" "body phone"; align-items: start; }
-  .crm-head { grid-area: head; } .crm-body { grid-area: body; } .crm-phone { grid-area: phone; }
-  .flip { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; touch-action: pan-y; user-select: none; }
-  .fl-b { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--black); font-size: 1.15rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
-  .fl-b:active { background: var(--accent-light); border-color: var(--accent-mid); }
-  .fl-t { flex: 1; min-width: 0; text-align: center; }
-  .fl-t b { display: block; font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; line-height: 1.2; }
-  .fl-t span { display: block; font-size: 0.76rem; color: var(--gray); margin-top: 0.1rem; }
-  .fl-dots { display: flex; justify-content: center; gap: 0.35rem; margin-top: 0.4rem; }
-  .fl-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all .2s; }
-  .fl-dots i.on { width: 18px; border-radius: 3px; background: var(--accent); }
-  @media (max-width: 860px) { .crm-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "phone" "body"; gap: 1.2rem; } }
+  .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 640px; margin: 1.5rem 0 0.5rem; }
+  .ex { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1rem 1.1rem; text-align: center; cursor: pointer; font: inherit; color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .ex:hover { border-color: var(--accent-mid); box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .ex-ph { position: relative; margin: 0 auto 0.9rem; overflow: hidden; }
+  .ex-ph .phone { position: absolute; top: 0; left: 0; box-shadow: 0 0 0 2px #2d3140, 0 8px 20px rgba(0,0,0,.2); }
+  .ex-ph iframe { pointer-events: none; }
+  .ex b { display: block; font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; line-height: 1.2; }
+  .ex span { display: block; font-size: 0.78rem; color: var(--gray); margin-top: 0.25rem; }
+  .ex i { display: inline-block; margin-top: 0.7rem; font-style: normal; font-size: 0.82rem; font-weight: 500; color: var(--accent); }
+  .ex-note { margin-top: 1rem; }
+  .mdl { position: fixed; inset: 0; z-index: 200; background: rgba(15,18,28,.62); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 1.5rem 1rem; }
+  .mdl[hidden] { display: none; }
+  .mdl-box { position: relative; background: var(--white); border-radius: 12px; max-width: 880px; width: 100%; padding: 2rem 1.75rem 1.75rem; margin: auto; }
+  .mdl-x { position: absolute; top: 0.6rem; right: 0.7rem; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--black); z-index: 2; }
+  .mdl-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .mdl-text h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; margin: 0 0 0.8rem; padding-right: 2rem; }
+  .mdl-text p { margin-bottom: 0.9rem; color: #33322e; font-weight: 400; }
+  .mdl-text ul { margin: 0.25rem 0 1rem 1.1rem; color: #33322e; font-weight: 400; }
+  .mdl-text li { margin-bottom: 0.3rem; }
+  .mdl-text .small { font-size: 0.85rem; color: var(--gray); }
+  body.mdl-open { overflow: hidden; }
+  @media (max-width: 860px) { .mdl-grid { grid-template-columns: minmax(0, 1fr); } .mdl-box { padding: 3rem 1rem 1.25rem; } .ex-grid { gap: 0.75rem; } .ex { padding: 0.7rem 0.5rem 0.9rem; } .ex b { font-size: 1.05rem; } }
 
   .flow { display: grid; grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.5fr); gap: 1.25rem; align-items: start; }
   .flow-arrow { position: sticky; top: 6rem; align-self: start; margin-top: 3rem; }
@@ -296,23 +306,29 @@
 <div id="view-crm" style="display:none">
 <section class="school">
   <div class="wrap">
-    <div class="school-grid crm-grid">
-      <div class="crm-head">
-        <h2 id="cH"></h2>
-        <p id="cLead"></p>
-      </div>
-      <div class="phone-col crm-phone">
-        <div class="flip" id="cPick"></div>
-        <div class="phone-scale"><div class="phone"><iframe id="crmFrame" title="CRM app demo" allow="clipboard-write"></iframe></div></div>
-      </div>
-      <div class="crm-body">
+    <div class="crm-head">
+      <h2 id="cH"></h2>
+      <p id="cLead"></p>
+    </div>
+    <div class="ex-grid" id="exGrid"></div>
+    <p class="small ex-note" id="exNote"></p>
+  </div>
+</section>
+</div>
+
+<div class="mdl" id="crmModal" role="dialog" aria-modal="true" hidden>
+  <div class="mdl-box">
+    <button type="button" class="mdl-x" id="mdlX" aria-label="Close">×</button>
+    <div class="mdl-grid">
+      <div class="phone-col"><div class="phone-scale"><div class="phone"><iframe id="crmFrame" title="CRM app demo" allow="clipboard-write"></iframe></div></div></div>
+      <div class="mdl-text">
+        <h3 id="mdlH"></h3>
         <p id="cSub"></p>
         <ul id="cList"></ul>
         <p class="small" id="cNote"></p>
       </div>
     </div>
   </div>
-</section>
 </div>
 
 <div id="view-bot" style="display:none">
@@ -376,6 +392,7 @@ const I18N = {
       h: 'One approach, two different businesses',
       lead: 'Every business works in its own way, so I do not sell a template. I start from how people actually work: a school counts lessons and marks, a children\'s center counts attendance, payments and who is on shift. Here are two systems built like that, on made-up data. Tap through them as a real user.',
       picks: [['School', 'Lessons, marks, diary, pay for teachers'], ['Children\'s center', 'Groups, clubs, payments, the team']],
+      open: 'Tap to try', hint: 'Tap a phone to open it full size and click through it. Everything is made up.',
     },
     about: {
       h: 'What else the real system does',
@@ -421,6 +438,7 @@ const I18N = {
       h: 'Один подход, два разных бизнеса',
       lead: 'У каждого бизнеса свои порядки, поэтому я не продаю шаблон. Я начинаю с того, как люди работают на самом деле: школа считает уроки и оценки, детскому центру важны посещаемость, оплаты и смены. Вот две системы, собранные именно так, на выдуманных данных. Нажимайте как настоящий пользователь.',
       picks: [['Школа', 'Уроки, оценки, дневник, зарплата учителей'], ['Детский центр', 'Группы, кружки, оплаты, команда']],
+      open: 'Открыть', hint: 'Нажмите на телефон: он откроется крупно, и можно пройтись по нему как настоящий пользователь. Все данные выдуманные.',
     },
     about: {
       h: 'Что ещё делает настоящая система',
@@ -533,9 +551,11 @@ function render() {
   document.getElementById('out').innerHTML = `<div class="sumbar"><span class="sb-l">${count} ${esc(q.items)}</span><span class="sb-t">${rub(total)}</span></div>` + cards + line + deliv + flags;
 }
 
-const SCH = { shown: '', crm: 'school' };
+const SCH = { shown: '', crm: '', last_bot: '' };
 const CRM_ORDER = ['school', 'kids'];
-const FRAMES = { crm: ['crmFrame', () => (SCH.crm === 'kids' ? 'kids.html' : 'index.html')], bot: ['botFrame', () => 'bot.html'] };
+const CRM_FILE = { school: 'index.html', kids: 'kids.html' };
+const DEMO_BASE = 'https://assist9998.github.io/school-demo/';
+const frameUrl = f => DEMO_BASE + f + '?embed=1&v=20261127q&lang=' + LANG;
 
 function applyLang(lang) {
   LANG = lang;
@@ -580,39 +600,62 @@ applyLang(start);
 
 function rich(x) { return esc(x).replace(/\[\[(.+?)\|(\w+)\]\]/g, '<a class="inl" href="#$2">$1</a>'); }
 function renderCrm() {
-  const t = I18N[LANG], c = t.crm, ex = t[SCH.crm], i = CRM_ORDER.indexOf(SCH.crm);
+  const t = I18N[LANG], c = t.crm;
   document.getElementById('cH').textContent = c.h;
   document.getElementById('cLead').textContent = c.lead;
-  document.getElementById('cPick').innerHTML = `<button type="button" class="fl-b" data-d="-1" aria-label="Previous">‹</button><div class="fl-t"><b>${esc(c.picks[i][0])}</b><span>${esc(c.picks[i][1])}</span><div class="fl-dots">${CRM_ORDER.map((k, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div></div><button type="button" class="fl-b" data-d="1" aria-label="Next">›</button>`;
-  document.querySelectorAll('#cPick .fl-b').forEach(b => b.addEventListener('click', () => flipCrm(+b.dataset.d)));
+  document.getElementById('exNote').textContent = c.hint;
+  const grid = document.getElementById('exGrid');
+  grid.innerHTML = CRM_ORDER.map((k, i) => `<button type="button" class="ex" data-k="${k}"><div class="ex-ph" data-k="${k}"><div class="phone"><iframe tabindex="-1" loading="lazy" title="${esc(c.picks[i][0])}"></iframe></div></div><b>${esc(c.picks[i][0])}</b><span>${esc(c.picks[i][1])}</span><i>${esc(c.open)}</i></button>`).join('');
+  grid.querySelectorAll('.ex').forEach(b => b.addEventListener('click', () => openCrm(b.dataset.k, true)));
+  fitPreviews();
+  if (SCH.shown === 'crm') loadPreviews();
+  if (SCH.crm) fillModal();
+}
+function fitPreviews() {
+  document.querySelectorAll('.ex-ph').forEach(box => {
+    const w = box.parentElement.clientWidth - (window.innerWidth <= 860 ? 16 : 32);
+    if (w <= 0) return;
+    const k = Math.min(0.55, w / 380);
+    box.style.width = (380 * k) + 'px'; box.style.height = (760 * k) + 'px';
+    box.firstElementChild.style.transform = 'scale(' + k + ')';
+  });
+}
+function loadPreviews() {
+  document.querySelectorAll('.ex-ph').forEach(box => {
+    const f = box.querySelector('iframe'), u = frameUrl(CRM_FILE[box.dataset.k]);
+    if (f.dataset.u !== u) { f.dataset.u = u; f.src = u; }
+  });
+}
+function fillModal() {
+  const t = I18N[LANG], ex = t[SCH.crm], i = CRM_ORDER.indexOf(SCH.crm);
+  document.getElementById('mdlH').textContent = t.crm.picks[i][0];
   document.getElementById('cSub').innerHTML = rich(ex.lead);
   document.getElementById('cList').innerHTML = ex.list.map(x => `<li>${rich(x)}</li>`).join('');
   document.getElementById('cNote').textContent = ex.note;
+  const f = document.getElementById('crmFrame'), u = frameUrl(CRM_FILE[SCH.crm]);
+  if (f.dataset.u !== u) { f.dataset.u = u; f.src = u; }
 }
-function flipCrm(d) {
-  const i = (CRM_ORDER.indexOf(SCH.crm) + d + CRM_ORDER.length) % CRM_ORDER.length;
-  const box = document.querySelector('#view-crm .phone-scale');
-  const go = () => {
-    SCH.crm = CRM_ORDER[i];
-    try { history.replaceState(null, '', '#' + SCH.crm); } catch (e) {}
-    renderCrm(); updateSchoolFrame();
-    if (box.animate) box.animate([{ opacity: 0, transform: 'translateX(' + (d * 36) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
-  };
-  if (box.animate) box.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-d * 36) + 'px)' }], { duration: 140, easing: 'ease-in' }).onfinish = go; else go();
+function openCrm(k, push) {
+  SCH.crm = k;
+  const m = document.getElementById('crmModal');
+  m.hidden = false; document.body.classList.add('mdl-open'); m.scrollTop = 0;
+  fillModal(); fitPhones();
+  if (push) { try { history.replaceState(null, '', '#' + k); } catch (e) {} }
 }
-(function () {
-  let x0 = null;
-  document.addEventListener('touchstart', e => { const f = e.target.closest && e.target.closest('#cPick'); x0 = f ? e.touches[0].clientX : null; }, { passive: true });
-  document.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) flipCrm(dx < 0 ? 1 : -1); }, { passive: true });
-})();
+function closeCrm(push) {
+  document.getElementById('crmModal').hidden = true; document.body.classList.remove('mdl-open');
+  SCH.crm = '';
+  const f = document.getElementById('crmFrame'); f.dataset.u = ''; f.removeAttribute('src');
+  if (push) { try { history.replaceState(null, '', '#crm'); } catch (e) {} }
+}
+document.getElementById('mdlX').addEventListener('click', () => closeCrm(true));
+document.getElementById('crmModal').addEventListener('click', e => { if (e.target.id === 'crmModal') closeCrm(true); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('crmModal').hidden) closeCrm(true); });
 function updateSchoolFrame() {
-  Object.keys(FRAMES).forEach(k => {
-    if (SCH.shown !== k) return;
-    const key = k + (k === 'crm' ? SCH.crm : '') + LANG;
-    if (SCH['last_' + k] === key) return;
-    SCH['last_' + k] = key;
-    document.getElementById(FRAMES[k][0]).src = 'https://assist9998.github.io/school-demo/' + FRAMES[k][1]() + '?embed=1&v=20261127q&lang=' + LANG;
-  });
+  if (SCH.shown === 'bot') {
+    const u = frameUrl('bot.html');
+    if (SCH.last_bot !== u) { SCH.last_bot = u; document.getElementById('botFrame').src = u; }
+  }
 }
 
 // Телефон рисуется в натуральном размере 380×760 и ужимается под экран: по ширине и по высоте окна, на телефонах ещё чуть меньше.
@@ -629,20 +672,21 @@ function fitPhones() {
     box.style.height = (760 * k) + 'px';
   });
 }
-window.addEventListener('resize', fitPhones);
+window.addEventListener('resize', () => { fitPhones(); fitPreviews(); });
 function viewFromHash() {
   const h = location.hash;
-  if (h === '#school' || h === '#kids') { SCH.crm = h.slice(1); return 'crm'; }
+  if (h === '#school' || h === '#kids') return 'crm';
   return h === '#crm' ? 'crm' : h === '#bot' ? 'bot' : 'orders';
 }
 function setView(v, push) {
   ['orders', 'crm', 'bot'].forEach(k => { document.getElementById('view-' + k).style.display = k === v ? '' : 'none'; });
   document.querySelectorAll('#demoSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   SCH.shown = v;
-  if (v === 'crm') renderCrm();
+  if (v !== 'crm' && !document.getElementById('crmModal').hidden) closeCrm(false);
+  if (v === 'crm') { renderCrm(); const h = location.hash; if (h === '#school' || h === '#kids') openCrm(h.slice(1), false); }
   updateSchoolFrame();
   fitPhones();
-  if (push) { try { history.replaceState(null, '', v === 'orders' ? location.pathname + location.search : '#' + (v === 'crm' ? SCH.crm : v)); } catch (e) {} }
+  if (push) { try { history.replaceState(null, '', v === 'orders' ? location.pathname + location.search : '#' + v); } catch (e) {} }
 }
 document.querySelectorAll('#demoSwitch button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));
 setView(viewFromHash(), false);
