@@ -339,6 +339,21 @@
     </div>
   </div>
 </section>
+<section class="school crm-sec" id="sec-art">
+  <div class="wrap">
+    <div class="school-grid rev">
+      <div>
+        <h2 id="aH"></h2>
+        <p id="aLead"></p>
+        <ul id="aList"></ul>
+        <p class="small" id="aNote"></p>
+      </div>
+      <div class="phone-col">
+        <div class="phone-scale"><div class="phone"><iframe id="artFrame" title="Art studio booking form demo"></iframe></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 </div>
 
 <div class="wrap">
@@ -362,11 +377,17 @@ const I18N = {
     f: { type: 'Type', size: 'Size (order → frame)', leaf: 'Leaves', side: 'Opening side', color: 'Colour', thr: 'Threshold', closer: 'Closer', lock: 'Lock', handle: 'Handle' },
     mgr: 'Items marked "default" were not in the order: the system filled them in from standard settings. Warnings show where a manager must look before the quote goes out.',
     how: { h: 'How the real system works', steps: ['The AI marks the details in your original text instead of retelling it.', 'Code checks that the text was not changed and nothing was lost.', 'Business rules and your price list calculate the price.', 'Anything uncertain is flagged. A manager reviews and sends the quote.'], honest: 'Honest status: this is one system built over about a year and a half, and it is still being refined, because new order formats and edge cases keep appearing. Tenders are calculated together with a manager: a person uploads the files. That is why every project is tailored to the client\'s own orders and rules.' },
-    sw: ['Order to quote', 'CRM apps', 'Chatbot'],
+    sw: ['Order to quote', 'CRM apps', 'Chatbot and form'],
     school: {
       lead: 'A school: the day is built around lessons. The teacher fills in a lesson in one place, and the administrator and the parent see the result.',
       list: ['Two buttons at the top of the phone: the left one changes the look, the right one the role (teacher, deputy head, administrator, director or parent). Each role sees its own screens.', 'Teacher: today\'s lessons, covers, topic, homework, attendance and marks.', 'Administrator and director: children, staff and pay.', 'Parent: a school diary with the schedule, topics, homework and marks.', 'The app works together with a [[chatbot|bot]] for parents. In the chat they ask about prices and the timetable and book a trial lesson, and the request reaches the administrator in the app.'],
       note: 'Everything is made up. Nothing is saved after a page reload.'
+    },
+    art: {
+      h: 'A booking form for an art studio',
+      lead: 'A web page where parents pick a class and a date and leave their contact. The studio has three formats with different prices, and each date shows how many places are left. Made-up data, the form sends nothing.',
+      list: ['Three tabs: a masterclass on Saturday and two Sunday classes, each with its own price and text.', 'Dates for the next three weeks, and the number of free places on each date. A full date cannot be chosen.', 'In English and Vietnamese on one page, because the studio\'s clients speak both.', 'Next to the form, the studio has a Telegram bot for booking, in three languages.'],
+      note: 'Everything is made up, including the address and the prices. Try filling it in.'
     },
     bot: {
       h: 'A chatbot for parents',
@@ -407,11 +428,17 @@ const I18N = {
     f: { type: 'Тип', size: 'Размер (заявка → коробка)', leaf: 'Створок', side: 'Открывание', color: 'Цвет', thr: 'Порог', closer: 'Доводчик', lock: 'Замок', handle: 'Ручка' },
     mgr: 'Поля с пометкой «по умолчанию» не были указаны в заявке: система подставила их из стандартных настроек. Предупреждения показывают, на что менеджеру нужно посмотреть до отправки КП.',
     how: { h: 'Как устроена настоящая система', steps: ['ИИ размечает детали в исходном тексте, а не пересказывает его.', 'Код проверяет, что текст не изменился и ничего не потеряно.', 'Правила бизнеса и ваш прайс считают цену.', 'Всё неясное помечается. Менеджер проверяет и отправляет КП.'], honest: 'Честный статус: это одна система, которую я делаю около полутора лет, и она до сих пор дорабатывается, потому что появляются новые форматы заявок и особые случаи. Тендеры считаются вместе с менеджером: человек загружает файлы. Поэтому каждый проект подгоняется под заявки и правила конкретного клиента.' },
-    sw: ['Заявка в расчёт', 'CRM-системы', 'Чат-бот'],
+    sw: ['Заявка в расчёт', 'CRM-системы', 'Чат-бот и форма'],
     school: {
       lead: 'Школа: весь день выстроен вокруг уроков. Учитель заполняет урок в одном месте, а администратор и родитель видят результат.',
       list: ['Две кнопки вверху телефона: левая меняет внешний вид, правая роль (учитель, завуч, администратор, директор или родитель). У каждой роли свои экраны.', 'Учитель: уроки на сегодня, замены, тема, домашнее задание, посещаемость и оценки.', 'Администратор и директор: дети, сотрудники и зарплата.', 'Родитель: школьный дневник с расписанием, темами, домашними заданиями и оценками.', 'Приложение работает в связке с [[чат-ботом|bot]] для родителей. В чате они спрашивают про цены и расписание и записываются на пробное занятие, а заявка приходит администратору в приложение.'],
       note: 'Все данные выдуманные. После обновления страницы ничего не сохраняется.'
+    },
+    art: {
+      h: 'Форма записи для арт-студии',
+      lead: 'Веб-страница, где родитель выбирает занятие и дату и оставляет контакт. У студии три формата с разной ценой, и на каждой дате видно, сколько мест осталось. Данные выдуманные, форма ничего не отправляет.',
+      list: ['Три вкладки: мастер-класс в субботу и два воскресных занятия, у каждого своя цена и описание.', 'Даты на ближайшие три недели и число свободных мест на каждой. Заполненную дату выбрать нельзя.', 'Английский и вьетнамский на одной странице, потому что клиенты студии говорят на обоих.', 'Рядом с формой у студии работает Telegram-бот для записи, на трёх языках.'],
+      note: 'Все данные выдуманные, включая адрес и цены. Попробуйте заполнить.'
     },
     bot: {
       h: 'Чат-бот для родителей',
@@ -545,7 +572,7 @@ const SCH = { shown: '' };
 const CRM_ORDER = ['school', 'kids'];
 const CRM_FILE = { school: 'index.html', kids: 'kids.html' };
 const DEMO_BASE = 'https://assist9998.github.io/school-demo/';
-const frameUrl = f => DEMO_BASE + f + '?embed=1&v=20261130g&lang=' + LANG;
+const frameUrl = f => DEMO_BASE + f + '?embed=1&v=20261201a&lang=' + LANG;
 
 function applyLang(lang) {
   LANG = lang;
@@ -571,6 +598,10 @@ function applyLang(lang) {
   document.getElementById('bLead').textContent = t.bot.lead;
   document.getElementById('bList').innerHTML = t.bot.list.map(x => `<li>${rich(x)}</li>`).join('');
   document.getElementById('bNote').textContent = t.bot.note;
+  document.getElementById('aH').textContent = t.art.h;
+  document.getElementById('aLead').textContent = t.art.lead;
+  document.getElementById('aList').innerHTML = t.art.list.map(x => `<li>${rich(x)}</li>`).join('');
+  document.getElementById('aNote').textContent = t.art.note;
   updateSchoolFrame();
   document.getElementById('aH').innerHTML = t.about.h;
   document.getElementById('aBody').innerHTML = t.about.body;
@@ -602,7 +633,7 @@ function renderCrm() {
   });
 }
 function updateSchoolFrame() {
-  const jobs = SCH.shown === 'crm' ? CRM_ORDER.map(k => ['frame-' + k, CRM_FILE[k]]) : SCH.shown === 'bot' ? [['botFrame', 'bot.html']] : [];
+  const jobs = SCH.shown === 'crm' ? CRM_ORDER.map(k => ['frame-' + k, CRM_FILE[k]]) : SCH.shown === 'bot' ? [['botFrame', 'bot.html'], ['artFrame', 'art.html']] : [];
   jobs.forEach(([id, f]) => { const el = document.getElementById(id), u = frameUrl(f); if (el.dataset.u !== u) { el.dataset.u = u; el.src = u; } });
 }
 
@@ -624,7 +655,7 @@ window.addEventListener('resize', fitPhones);
 function viewFromHash() {
   const h = location.hash;
   if (h === '#school' || h === '#kids') return 'crm';
-  return h === '#crm' ? 'crm' : h === '#bot' ? 'bot' : 'orders';
+  return h === '#crm' ? 'crm' : (h === '#bot' || h === '#art') ? 'bot' : 'orders';
 }
 function setView(v, push) {
   ['orders', 'crm', 'bot'].forEach(k => { document.getElementById('view-' + k).style.display = k === v ? '' : 'none'; });
@@ -637,6 +668,7 @@ function setView(v, push) {
     const el = document.getElementById('sec-' + location.hash.slice(1));
     if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }
+  if (v === 'bot' && location.hash === '#art') { const el = document.getElementById('sec-art'); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
   if (push) { try { history.replaceState(null, '', v === 'orders' ? location.pathname + location.search : '#' + v); } catch (e) {} }
 }
 document.querySelectorAll('#demoSwitch button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));

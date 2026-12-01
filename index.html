@@ -3,582 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander Kozyrev — Business Automation</title>
+<title data-en="Alexander Kozyrev — Business Automation" data-ru="Alexander Kozyrev — Автоматизация бизнеса">Alexander Kozyrev — Business Automation</title>
+<meta name="description" content="Systems that take the routine off your team: orders and quotes, bookings, documents, bots and CRM.">
+<link rel="canonical" href="https://assist9998.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&family=Literata:ital,wght@1,500;1,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --black: #0e0e0d;
-    --white: #f9f7f4;
-    --gray: #8a8880;
-    --border: #e2dfd9;
-    --mid: #f3f1ed;
-    --accent: #1D9E75;
-    --accent-light: #E1F5EE;
-    --accent-mid: #9FE1CB;
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--white);
-    color: var(--black);
-    font-size: 16px;
-    line-height: 1.6;
-    font-weight: 300;
-  }
+:root{--bg:#f3efe6;--ink:#141412;--lime:#d3f24a;--mut:#615d52;--line:2px solid var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Onest,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.02em}
+em{font-family:Literata,serif;font-style:italic;font-weight:700;letter-spacing:-.01em}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:var(--line);position:sticky;top:0;background:var(--bg);z-index:30;font-weight:600}
+.nr{display:flex;gap:26px;font-size:15px;align-items:center}.nr a{text-decoration:none;border-bottom:2px solid transparent}.nr a:hover{border-color:var(--ink)}
+.lang-toggle{display:flex;border:var(--line);border-radius:8px;overflow:hidden}
+.lang-btn{font:600 13px 'JetBrains Mono',monospace;background:none;border:0;padding:5px 10px;cursor:pointer;color:var(--ink)}
+.lang-btn.active{background:var(--ink);color:var(--lime)}
+.nav-burger{display:none;align-items:center;justify-content:center;width:40px;height:36px;background:none;border:var(--line);border-radius:8px;cursor:pointer;color:var(--ink)}
+.nav-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:var(--line);padding:4px 24px 12px}
+.nav-menu a{padding:14px 0;text-decoration:none;font-weight:600;border-bottom:1px dashed #999}.nav-menu a:last-child{border-bottom:0}
+.bar.open .nav-menu{display:flex}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;padding:56px 28px 60px;border-bottom:var(--line);align-items:center}
+h1{font-weight:800;font-size:clamp(38px,5.6vw,88px);line-height:.98;letter-spacing:-.045em}
+h1 em{font-weight:700;background:linear-gradient(transparent 62%,var(--lime) 62%);letter-spacing:-.03em}
+.hero p{max-width:540px;font-size:20px;margin:28px 0 30px}
+.btn{display:inline-block;background:var(--ink);color:var(--lime);padding:16px 28px;text-decoration:none;font-weight:600;border-radius:12px}
+.btn:hover{background:var(--lime);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.link{margin-left:22px;font-weight:600}
+.hp{position:relative;justify-self:center}
+.ph{width:280px;height:520px;border-radius:38px;border:9px solid var(--ink);overflow:hidden;background:#fff;box-shadow:12px 14px 0 var(--lime),12px 14px 0 2px var(--ink)}
+.ph iframe{width:100%;height:100%;border:0}
+.hp .tag{position:absolute;left:-60px;bottom:50px;background:#fff;border:var(--line);border-radius:10px;padding:8px 12px;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--ink)}
+.lab{padding:50px 28px 4px;display:flex;align-items:baseline;gap:14px}.lab h2{font-size:15px;font-weight:600}
+.stack{padding:18px 28px 30px}
+.pc{position:sticky;top:70px;border:var(--line);border-radius:22px;margin-bottom:24px;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;min-height:560px}
+.pc .t{padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pc h3{font-size:clamp(28px,3.6vw,52px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:14px 0 16px}
+.pc p{max-width:460px;font-size:17px}
+.pc .go{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);align-self:flex-start;padding-bottom:2px}
+.pc .v{display:flex;align-items:center;justify-content:center;border-left:var(--line);padding:26px}
+.pc .ph{box-shadow:none;width:270px;height:490px}
+.c1{background:var(--lime)}.c2{background:#ffd6bd}.c3{background:#c3e4ff}.c4{background:#fff}
+.doc{background:#fff;border:var(--line);border-radius:6px;width:min(100%,360px);padding:22px 22px 18px;transform:rotate(1.6deg);box-shadow:8px 8px 0 var(--ink)}
+.doc .mono{color:var(--mut)}
+.doc h4{font-size:17px;margin:4px 0 14px;letter-spacing:-.01em}
+.doc .r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed #999;font-size:15px}
+.doc .tot{border-top:var(--line);padding-top:12px;margin-top:6px;display:flex;justify-content:space-between;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.doc .st{display:inline-block;margin-top:14px;background:var(--lime);border:var(--line);border-radius:8px;padding:3px 10px;font-weight:600;font-size:13px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 28px 0;border:var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.sv{display:block;padding:26px 26px 30px;text-decoration:none;border-left:var(--line);border-top:var(--line)}
+.sv:nth-child(3n+1){border-left:0}.sv:nth-child(-n+3){border-top:0}
+.sv.lime{background:var(--lime)}.sv:hover{background:var(--ink);color:var(--bg)}.sv:hover .mono{color:var(--lime)}
+.sv b{display:block;font-size:21px;letter-spacing:-.025em;margin:8px 0 8px;font-weight:800;line-height:1.15}
+.sv .sd{display:block;font-size:15px;line-height:1.5;opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--line);margin-top:50px}
+.steps>div{padding:30px 26px 44px;border-left:var(--line);font-size:16px}.steps>div:first-child{border-left:0}
+.steps b{display:block;font-size:21px;letter-spacing:-.025em;margin:8px 0 8px;font-weight:800;line-height:1.15}
+.end{background:var(--ink);color:var(--bg);padding:90px 28px 70px}
+.end h2{font-weight:800;font-size:clamp(38px,7vw,104px);line-height:.98;letter-spacing:-.045em;margin-bottom:34px}
+.end h2 em{color:var(--lime)}
+.end .btn{background:var(--lime);color:var(--ink)}
+footer{padding:20px 28px;font-size:14px;background:var(--ink);color:#999;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#999;text-decoration:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:36px 20px 44px}.hp .tag{left:-6px}.pc{grid-template-columns:1fr;position:relative;top:0}.pc .t{padding:26px 22px}.pc .v{border-left:0;border-top:var(--line)}.svc{grid-template-columns:1fr;margin:14px 20px 0}.sv{border-left:0!important;border-top:var(--line)!important}.sv:first-child{border-top:0!important}.steps{grid-template-columns:1fr 1fr}.steps>div:nth-child(odd){border-left:0}.steps>div:nth-child(n+3){border-top:var(--line)}.bar{padding:12px 18px}.nr .nl{display:none}.nav-burger{display:inline-flex}.stack,.lab{padding-left:20px;padding-right:20px}.end,footer{padding-left:20px;padding-right:20px}}
+@media(min-width:861px){.nav-menu,.bar.open .nav-menu{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps>div{border-left:0!important;border-top:var(--line)}.steps>div:first-child{border-top:0}}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 1.25rem 2.5rem;
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(249,247,244,0.93);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-bottom-color: var(--border); }
-  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; }
-  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
-  .nav-link {
-    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--gray); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-link:hover { color: var(--accent); }
-  .nav-burger { display: none; align-items: center; justify-content: center; width: 40px; height: 36px; background: none; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; color: var(--black); padding: 0; }
-  .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #f9f7f4; border-bottom: 1px solid var(--border); padding: 0.25rem 1.25rem 0.75rem; box-shadow: 0 8px 16px rgba(0,0,0,0.06); }
-  .nav-menu a { padding: 0.9rem 0; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); text-decoration: none; border-bottom: 1px solid var(--border); }
-  .nav-menu a:last-child { border-bottom: none; color: var(--accent); }
-  nav.open .nav-menu { display: flex; }
-  @media (max-width: 760px) { nav { padding: 1rem 1.25rem; gap: 1rem; } .nav-right { gap: 1rem; } .nav-link { display: none; } .nav-burger { display: inline-flex; } }
-  @media (min-width: 761px) { .nav-menu, nav.open .nav-menu { display: none; } }
-  .lang-toggle {
-    display: flex; gap: 0; border: 1px solid var(--border); overflow: hidden;
-    border-radius: 2px;
-  }
-  .lang-btn {
-    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
-    text-transform: uppercase; padding: 0.3rem 0.65rem;
-    background: none; border: none; cursor: pointer; color: var(--gray);
-    transition: background 0.15s, color 0.15s;
-  }
-  .lang-btn.active { background: var(--accent); color: var(--white); }
-
-  /* SECTIONS */
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
-
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    justify-content: center; padding: 8rem 2.5rem 4rem;
-    max-width: 900px; margin: 0 auto;
-  }
-  .hero-tag {
-    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--gray);
-    margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;
-  }
-  .hero-tag::before { content:''; display:block; width:28px; height:1px; background:var(--gray); }
-  h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    line-height: 1.08; font-weight: 400; letter-spacing: -0.02em;
-    margin-bottom: 2rem; max-width: 750px;
-  }
-  h1 em { font-style: italic; color: var(--gray); }
-  .hero-desc { font-size: 1.05rem; color: #66645d; max-width: 480px; line-height: 1.75; margin-bottom: 3rem; }
-  .hero-cta {
-    display: inline-flex; align-items: center; gap: 0.6rem;
-    background: var(--accent); color: var(--white);
-    padding: 0.85rem 1.75rem; font-size: 0.9rem; font-weight: 400;
-    text-decoration: none; letter-spacing: 0.03em; transition: opacity 0.2s;
-  }
-  .hero-cta:hover { opacity: 0.85; }
-  .arrow { transition: transform 0.2s; }
-  .hero-cta:hover .arrow { transform: translateX(4px); }
-
-  section { padding: 5rem 0; }
-  .section-label {
-    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--gray);
-    margin-bottom: 3rem; display: flex; align-items: center; gap: 0.75rem;
-  }
-  .section-label::before { content:''; display:block; width:20px; height:1px; background:var(--accent-mid); }
-
-  /* SERVICES */
-  .services {
-    display: grid; grid-template-columns: 1fr;
-    gap: 1px; background: var(--border); border: 1px solid var(--border);
-  }
-  @media (min-width: 600px) { .services { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 960px) { .services { grid-template-columns: repeat(3, 1fr); } }
-  .service-item {
-    padding: 2rem 1.75rem; border-right: none;
-    background: var(--white); transition: background 0.2s;
-  }
-  .service-item:hover { background: var(--mid); }
-  .service-num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--border); display: block; margin-bottom: 1rem; }
-  .service-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.6rem; }
-  .service-desc { font-size: 0.85rem; color: #66645d; line-height: 1.65; }
-
-  /* HOW IT WORKS */
-  .how-wrap {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0; border: 1px solid var(--border);
-  }
-  .how-step {
-    padding: 2rem 1.75rem; border-right: 1px solid var(--border); position: relative;
-  }
-  .how-step:last-child { border-right: none; }
-  .how-arrow {
-    position: absolute; right: -14px; top: 50%;
-    transform: translateY(-50%);
-    font-size: 1rem; color: var(--border); z-index: 2;
-    display: none;
-  }
-  @media (min-width: 600px) { .how-arrow { display: block; } }
-  .how-step:last-child .how-arrow { display: none; }
-  .how-icon { font-size: 1.4rem; margin-bottom: 1rem; display: block; }
-  .how-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
-  .how-desc { font-size: 0.82rem; color: #66645d; line-height: 1.6; }
-
-  @media (max-width: 599px) {
-    .service-item { padding: 1.4rem 1.25rem; }
-    .how-step { padding: 1.4rem 1.25rem; border-right: none; border-bottom: 1px solid var(--border); }
-    .how-step:last-child { border-bottom: none; }
-    .service-num { margin-bottom: 0.4rem; }
-    .how-icon { margin-bottom: 0.5rem; }
-    section { padding: 3rem 0; }
-  }
-
-  /* CASES */
-  .cases { border-top: 1px solid var(--border); }
-  .case-item {
-    padding: 3rem 0; border-bottom: 1px solid var(--border);
-    display: grid; grid-template-columns: 1fr;
-    gap: 1.5rem; align-items: start;
-  }
-  @media (max-width: 640px) { .case-item { grid-template-columns: 1fr; gap: 1.5rem; } }
-  .case-index { font-family: 'DM Serif Display', serif; font-size: 0.9rem; color: var(--border); display: block; margin-bottom: 0.5rem; }
-  .case-client { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.4rem; }
-  .case-location { font-size: 0.82rem; color: var(--gray); letter-spacing: 0.04em; }
-  .case-title { font-family: 'DM Serif Display', serif; font-size: 1.45rem; font-weight: 400; line-height: 1.3; margin-bottom: 1rem; }
-  .case-desc { font-size: 0.9rem; color: #66645d; line-height: 1.75; margin-bottom: 1.5rem; }
-  .result-line {
-    font-size: 0.88rem; font-weight: 500; color: var(--black);
-    padding: 0.9rem 1.2rem; border-left: 2px solid var(--accent);
-    margin-bottom: 1.5rem; background: var(--accent-light);
-  }
-  .case-more { display:inline-block; margin-top:1rem; font-size:.88rem; color:var(--accent); text-decoration:none; font-weight:500; }
-  .case-more:hover { text-decoration:underline; }
-  .case-btn { display:inline-block; margin-top:.5rem; padding:.75rem 1.8rem; border:1px solid var(--black); background:var(--black); color:var(--white); text-decoration:none; font-size:.88rem; font-weight:500; border-radius:2px; transition:background .2s,border-color .2s; }
-  .case-btn:hover { background:var(--accent); border-color:var(--accent); }
-  a.service-item { display:block; color:inherit; text-decoration:none; }
-  .service-more { display:inline-block; margin-top:1rem; font-size:.82rem; font-weight:500; color:var(--accent); }
-  a.service-item:hover .service-more { text-decoration:underline; }
-  .case-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tag {
-    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-    text-transform: uppercase; padding: 0.3rem 0.75rem;
-    border: 1px solid var(--accent-mid); color: var(--accent);
-  }
-
-  /* CONTACT */
-  .contact-wrap {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    gap: 2rem; padding: 4rem 0 2rem; border-top: 1px solid var(--border);
-  }
-  @media (max-width: 640px) { .contact-wrap { flex-direction: column; align-items: flex-start; } }
-  .contact-heading { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; font-weight: 400; max-width: 420px; }
-  .contact-heading em { font-style: italic; color: var(--gray); }
-  .contact-btn {
-    display: inline-flex; align-items: center; gap: 0.6rem;
-    background: var(--accent); color: var(--white);
-    padding: 1rem 2rem; font-size: 0.9rem; font-weight: 400;
-    text-decoration: none; white-space: nowrap; transition: opacity 0.2s;
-  }
-  .contact-btn:hover { opacity: 0.85; }
-
-  footer {
-    max-width: 900px; margin: 0 auto; padding: 1.5rem 2.5rem 3rem;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.78rem; color: var(--gray);
-  }
-
-  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-  [data-en], [data-ru] { transition: opacity 0.2s; }
 </style>
 </head>
 <body>
-
-<nav id="nav">
-  <span class="nav-logo">Alexander Kozyrev</span>
-  <div class="nav-right">
-    <a href="cases/" class="nav-link" data-en="Cases" data-ru="Кейсы">Cases</a>
-    <a href="services/" class="nav-link" data-en="Services" data-ru="Услуги">Services</a>
-    <a href="articles/" class="nav-link" data-en="Articles" data-ru="Статьи">Articles</a>
-    <a href="demo.html" class="nav-link" data-en="Live demo" data-ru="Демо">Live demo</a>
-    <a href="#contact" class="nav-link keep" data-en="Get in touch" data-ru="Написать">Get in touch</a>
-    <div class="lang-toggle">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('ru')">RU</button>
-    </div>
-    <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 7h16M1 13h16"/></svg></button>
-  </div>
-  <div class="nav-menu">
-    <a href="cases/" data-en="Cases" data-ru="Кейсы">Cases</a>
-    <a href="services/" data-en="Services" data-ru="Услуги">Services</a>
-    <a href="articles/" data-en="Articles" data-ru="Статьи">Articles</a>
-    <a href="demo.html" data-en="Live demo" data-ru="Демо">Live demo</a>
-    <a href="#contact" data-en="Get in touch" data-ru="Написать">Get in touch</a>
-  </div>
-</nav>
-
-<div class="hero">
-  <p class="hero-tag fade-up" data-en="Business Automation · Remote" data-ru="Автоматизация бизнеса · Удалённо">Business Automation · Remote</p>
-  <h1 class="fade-up">
-    <span data-en>Your business runs.<br><em>Even when you're resting.</em></span>
-    <span data-ru style="display:none">Ваш бизнес работает.<br><em>Даже когда вы отдыхаете.</em></span>
-  </h1>
-  <p class="hero-desc fade-up">
-    <span data-en>I build systems that take the routine off your team: answering client questions, booking, handling orders and quotes, documents, records and notifications.</span>
-    <span data-ru style="display:none">Строю системы, которые снимают с команды рутину: общение с клиентами и ответы на частые вопросы, запись, разбор заявок и расчёты, документы, учёт и уведомления.</span>
-  </p>
-  <a href="https://t.me/aleksanderkozyrev" target="_blank" class="hero-cta fade-up">
-    <span data-en>Let's talk</span><span data-ru style="display:none">Написать в Telegram</span> <span class="arrow">→</span>
-  </a>
+<nav id="nav" class="bar"><span class="logo">Alexander Kozyrev</span>
+<div class="nr"><a href="cases/" class="nl"><span data-en>Cases</span><span data-ru style="display:none">Кейсы</span></a><a href="services/" class="nl"><span data-en>Services</span><span data-ru style="display:none">Услуги</span></a><a href="articles/" class="nl"><span data-en>Articles</span><span data-ru style="display:none">Статьи</span></a><a href="demo.html" class="nl"><span data-en>Live demo</span><span data-ru style="display:none">Демо</span></a><a href="#contact" class="nl keep"><span data-en>Get in touch</span><span data-ru style="display:none">Написать</span></a><div class="lang-toggle"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="ru">RU</button></div>
+<button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 1h16M1 7h16M1 13h16"/></svg></button></div>
+<div class="nav-menu"><a href="cases/"><span data-en>Cases</span><span data-ru style="display:none">Кейсы</span></a><a href="services/"><span data-en>Services</span><span data-ru style="display:none">Услуги</span></a><a href="articles/"><span data-en>Articles</span><span data-ru style="display:none">Статьи</span></a><a href="demo.html"><span data-en>Live demo</span><span data-ru style="display:none">Демо</span></a><a href="#contact"><span data-en>Get in touch</span><span data-ru style="display:none">Написать</span></a></div></nav>
+<div class="hero"><div>
+<h1><span data-en>Your business runs.<br><em>Even when you're resting.</em></span><span data-ru style="display:none">Ваш бизнес работает.<br><em>Даже когда вы отдыхаете.</em></span></h1>
+<p><span data-en>I build systems that take the routine off your team: answering client questions, booking, handling orders and quotes, documents, records and notifications.</span><span data-ru style="display:none">Строю системы, которые снимают с команды рутину: общение с клиентами и ответы на частые вопросы, запись, разбор заявок и расчёты, документы, учёт и уведомления.</span></p>
+<a class="btn" href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener"><span data-en>Let's talk →</span><span data-ru style="display:none">Написать в Telegram →</span></a><a class="link" href="#proj"><span data-en>See projects</span><span data-ru style="display:none">Смотреть проекты</span></a></div>
+<div class="hp"><div class="ph"><iframe loading="lazy" src="https://assist9998.github.io/school-demo/index.html?embed=1&amp;lang=ru" data-src-name="index.html" title="school"></iframe></div><div class="tag mono"><span data-en>live demo, tap it</span><span data-ru style="display:none">живое демо, нажимайте</span></div></div></div>
+<div class="lab" id="proj"><span class="mono">01—04</span><h2><span data-en>Work</span><span data-ru style="display:none">Проекты</span></h2></div>
+<div class="stack">
+<div class="pc c1"><div class="t"><div><div class="mono">01 · Gorizont Education Centre · <span data-en>Da Nang & Nha Trang · Vietnam</span><span data-ru style="display:none">Дананг и Нячанг · Вьетнам</span></div><h3><span data-en>One system for a school and a kindergarten</span><span data-ru style="display:none">Одна система для школы и детского сада</span></h3><p><span data-en>It started as a chatbot for parents and grew into a system: bookings, attendance, the teachers' register, payroll, grades and a school diary. One database.</span><span data-ru style="display:none">Началось с чат-бота для родителей и выросло в систему: запись, посещаемость, журнал учителей, зарплата, оценки и школьный дневник. Одна база данных.</span></p></div><a class="go" href="cases/gorizont/"><span data-en>Details →</span><span data-ru style="display:none">Подробнее →</span></a></div><div class="v"><div class="ph"><iframe loading="lazy" src="https://assist9998.github.io/school-demo/index.html?embed=1&amp;lang=ru" data-src-name="index.html" title="school"></iframe></div></div></div>
+<div class="pc c2"><div class="t"><div><div class="mono">02 · Ferrolend · <span data-en></span><span data-ru style="display:none">Россия</span></div><h3><span data-en>A CRM with AI: from an emailed order to ready documents</span><span data-ru style="display:none">CRM с ИИ: от заявки на почте до готовых документов</span></h3><p><span data-en>Orders from email are calculated automatically, contracts and invoices are filled in, a cross-check catches errors and managers get notifications. All in one CRM.</span><span data-ru style="display:none">Заявки с почты считаются автоматически, договоры и счета заполняются сами, сверка находит ошибки, а менеджеры получают уведомления. Всё в одной CRM.</span></p></div><a class="go" href="cases/ferrolend/"><span data-en>Details →</span><span data-ru style="display:none">Подробнее →</span></a></div><div class="v"><div class="doc"><div class="mono"><span data-en>demo data · order no. 1042</span><span data-ru style="display:none">демо-данные · заявка №1042</span></div><h4><span data-en>Commercial offer</span><span data-ru style="display:none">Коммерческое предложение</span></h4>
+<div class="r"><span><span data-en>Steel door ×2</span><span data-ru style="display:none">Дверь стальная ×2</span></span><span>92 820</span></div><div class="r"><span><span data-en>Fire-rated door ×3</span><span data-ru style="display:none">Дверь противопожарная ×3</span></span><span>102 150</span></div>
+<div class="tot"><span><span data-en>Total</span><span data-ru style="display:none">Итого</span></span><span>194 970 <span data-en>c.u.</span><span data-ru style="display:none">у. е.</span></span></div><span class="st"><span data-en>Calculated automatically</span><span data-ru style="display:none">Рассчитано автоматически</span></span></div></div></div>
+<div class="pc c3"><div class="t"><div><div class="mono">03 · Balu Kids · <span data-en>Bali · Indonesia</span><span data-ru style="display:none">Бали · Индонезия</span></div><h3><span data-en>One system for a children's center</span><span data-ru style="display:none">Одна система для детского центра</span></h3><p><span data-en>Children cards, attendance, meals, payments, staff and clubs in one app, in Russian and English.</span><span data-ru style="display:none">Карточки детей, посещаемость, питание, оплаты, персонал и кружки в одном приложении, на русском и английском.</span></p></div><a class="go" href="cases/balu-kids/"><span data-en>Details →</span><span data-ru style="display:none">Подробнее →</span></a></div><div class="v"><div class="ph"><iframe loading="lazy" src="https://assist9998.github.io/school-demo/kids.html?embed=1&amp;lang=ru" data-src-name="kids.html" title="kids"></iframe></div></div></div>
+<div class="pc c4"><div class="t"><div><div class="mono">04 · Little Artists · Trà Nôm Café · <span data-en>Da Nang · Vietnam</span><span data-ru style="display:none">Дананг · Вьетнам</span></div><h3><span data-en>Trilingual booking system for an art class</span><span data-ru style="display:none">Трёхъязычная система записи для арт-студии</span></h3><p><span data-en>A web form and a Telegram bot for booking art classes in three languages, with automatic pricing.</span><span data-ru style="display:none">Веб-форма и Telegram-бот для записи на занятия на трёх языках, с автоматическим расчётом цены.</span></p></div><a class="go" href="cases/little-artists/"><span data-en>Details →</span><span data-ru style="display:none">Подробнее →</span></a></div><div class="v"><div class="ph"><iframe loading="lazy" src="https://assist9998.github.io/school-demo/art.html?embed=1&amp;lang=ru" data-src-name="art.html" title="art"></iframe></div></div></div>
 </div>
-
-<section>
-  <div class="wrap">
-    <p class="section-label" data-en="What I do" data-ru="Что делаю">What I do</p>
-    <div class="services">
-      <a class="service-item fade-up" href="services/order-automation/">
-        <span class="service-num">01</span>
-        <p class="service-title" data-en="Orders and quotes" data-ru="Заявки и расчёты">Orders and quotes</p>
-        <p class="service-desc">
-          <span data-en>Orders arrive by email in any format. The system reads them, prices them by your rules and prepares the commercial offer.</span>
-          <span data-ru style="display:none">Заявки приходят на почту в любом формате. Система разбирает их, считает цену по вашим правилам и готовит коммерческое предложение.</span>
-        </p>
-        <span class="service-more"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></span>
-      </a>
-      <a class="service-item fade-up" href="services/order-automation/">
-        <span class="service-num">02</span>
-        <p class="service-title" data-en="Contracts and documents" data-ru="Договоры и документы">Contracts and documents</p>
-        <p class="service-desc">
-          <span data-en>Contracts, estimates and invoices are filled in from the quote, customer cards are loaded from email and a cross-check catches errors.</span>
-          <span data-ru style="display:none">Договоры, сметы и счета заполняются из расчёта, карточки заказчиков загружаются из почты, а сверка находит ошибки.</span>
-        </p>
-        <span class="service-more"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></span>
-      </a>
-      <a class="service-item fade-up" href="services/telegram-bots/">
-        <span class="service-num">03</span>
-        <p class="service-title" data-en="Bots in messengers" data-ru="Боты в мессенджерах">Bots in messengers</p>
-        <p class="service-desc">
-          <span data-en>A bot answers common questions, books, reminds and notifies your staff. In Telegram, WhatsApp and other messengers, in any language.</span>
-          <span data-ru style="display:none">Бот отвечает на частые вопросы, записывает, напоминает и уведомляет сотрудников. В Telegram, Max и других мессенджерах, на любом языке.</span>
-        </p>
-        <span class="service-more"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></span>
-      </a>
-      <a class="service-item fade-up" href="services/order-automation/">
-        <span class="service-num">04</span>
-        <p class="service-title" data-en="Mail and notifications" data-ru="Почта и уведомления">Mail and notifications</p>
-        <p class="service-desc">
-          <span data-en>A bot sorts incoming mail, works out what each email is and notifies managers, for example that an order has been calculated.</span>
-          <span data-ru style="display:none">Бот разбирает входящую почту, определяет, что это за письмо, и присылает менеджерам уведомления, например о том, что заявка посчитана.</span>
-        </p>
-        <span class="service-more"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></span>
-      </a>
-      <a class="service-item fade-up" href="services/internal-systems/">
-        <span class="service-num">05</span>
-        <p class="service-title" data-en="CRM and records" data-ru="CRM и учёт">CRM and records</p>
-        <p class="service-desc">
-          <span data-en>Deals on a board, client and staff cards, tasks, payments and attendance. One system instead of spreadsheets and chats.</span>
-          <span data-ru style="display:none">Сделки на доске, карточки клиентов и сотрудников, задачи, оплаты и посещаемость. Одна система вместо таблиц и чатов.</span>
-        </p>
-        <span class="service-more"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></span>
-      </a>
-      <a class="service-item fade-up" href="services/internal-systems/">
-        <span class="service-num">06</span>
-        <p class="service-title" data-en="Systems for schools and children's centers" data-ru="Системы для школ и детских центров">Systems for schools and children's centers</p>
-        <p class="service-desc">
-          <span data-en>An electronic register and school diary, attendance, cards for children and teachers, automatic payroll.</span>
-          <span data-ru style="display:none">Электронный журнал и дневник, посещаемость, карточки детей и учителей, автоматический расчёт зарплаты.</span>
-        </p>
-        <span class="service-more"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></span>
-      </a>
-    </div>
-    <p style="margin-top:2rem"><a class="case-btn" href="services/"><span data-en>All services</span><span data-ru style="display:none">Все услуги</span></a></p>
-  </div>
-</section>
-
-<section style="background: var(--accent-light); padding: 4rem 0;">
-  <div class="wrap">
-    <p class="section-label" data-en="How we work together" data-ru="Как мы работаем">How we work together</p>
-    <div class="how-wrap">
-      <div class="how-step fade-up">
-        <span class="how-arrow">→</span>
-        <span class="how-icon">💬</span>
-        <p class="how-title" data-en="You describe the task" data-ru="Вы описываете задачу">You describe the task</p>
-        <p class="how-desc">
-          <span data-en>Write in Telegram what you do by hand now. I ask questions to understand the details.</span>
-          <span data-ru style="display:none">Пишете в Telegram, что делаете вручную сейчас. Я задаю вопросы, чтобы понять детали.</span>
-        </p>
-      </div>
-      <div class="how-step fade-up">
-        <span class="how-arrow">→</span>
-        <span class="how-icon">📝</span>
-        <p class="how-title" data-en="I list what the first version does" data-ru="Я описываю первую версию">I list what the first version does</p>
-        <p class="how-desc">
-          <span data-en>A short list of functions with a price for each. We start with the most important part.</span>
-          <span data-ru style="display:none">Короткий список функций с ценой за каждую. Начинаем с самого важного.</span>
-        </p>
-      </div>
-      <div class="how-step fade-up">
-        <span class="how-arrow">→</span>
-        <span class="how-icon">⚙️</span>
-        <p class="how-title" data-en="I build and check it on real cases" data-ru="Делаю и проверяю на реальных случаях">I build and check it on real cases</p>
-        <p class="how-desc">
-          <span data-en>I set it up with your data and we check it together on a few real examples.</span>
-          <span data-ru style="display:none">Настраиваю под ваши данные, и мы вместе проверяем на нескольких реальных примерах.</span>
-        </p>
-      </div>
-      <div class="how-step fade-up">
-        <span class="how-icon">🚀</span>
-        <p class="how-title" data-en="Launch and support" data-ru="Запуск и поддержка">Launch and support</p>
-        <p class="how-desc">
-          <span data-en>I fix bugs for free, new features are added when you need them.</span>
-          <span data-ru style="display:none">Ошибки исправляю бесплатно, новые функции добавляем по мере необходимости.</span>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="section-label" data-en="Work" data-ru="Проекты">Work</p>
-    <div class="cases">
-
-      <div class="case-item fade-up">
-        <div>
-          <span class="case-index">01</span>
-          <p class="case-client">Gorizont Education Centre</p>
-          <p class="case-location"><span data-en>Da Nang & Nha Trang · Vietnam</span><span data-ru style="display:none">Дананг и Нячанг · Вьетнам</span></p>
-        </div>
-        <div>
-          <h2 class="case-title">
-            <span data-en>One system for a school and a kindergarten</span>
-            <span data-ru style="display:none">Одна система для школы и детского сада</span>
-          </h2>
-          <div class="result-line">
-            <span data-en>It started as a chatbot for parents and grew into a system: bookings, attendance, the teachers' register, payroll, grades and a school diary. One database.</span>
-            <span data-ru style="display:none">Началось с чат-бота для родителей и выросло в систему: запись, посещаемость, журнал учителей, зарплата, оценки и школьный дневник. Одна база данных.</span>
-          </div>
-          <p class="case-desc">
-            <span data-en>It started as a Telegram chatbot that answers parents, and an AI classifier works out what each parent is asking. After an answer the bot gently offers a trial lesson, so questions turn into bookings. Then came attendance for the kindergarten and for the school, with a card for every child.</span>
-            <span data-ru style="display:none">Всё началось с Telegram-бота, который отвечает родителям: классификатор на основе ИИ определяет, о чём спрашивает родитель. После ответа бот мягко предлагает записаться на пробное занятие, так вопросы превращаются в записи. Потом появилась посещаемость детского сада и школы с карточкой на каждого ребёнка.</span>
-          </p>
-          <p class="case-desc">
-            <span data-en>Teachers have their own cards and keep the register themselves: their own attendance, the children's attendance and the grades. Salaries are calculated automatically from four rate types. Parents get a school diary with grades and homework, and a separate page where they see all the grades.</span>
-            <span data-ru style="display:none">У учителей свои карточки, и они сами ведут журнал: свою посещаемость, посещаемость детей и оценки. Зарплата считается автоматически по четырём типам ставок. Родители получают школьный дневник с оценками и домашними заданиями и отдельную страницу, где видны все оценки.</span>
-          </p>
-          <div class="case-tags">
-            <span class="tag"><span data-en>Telegram bot</span><span data-ru style="display:none">Telegram-бот</span></span>
-            <span class="tag"><span data-en>AI classifier</span><span data-ru style="display:none">ИИ-классификатор</span></span>
-            <span class="tag"><span data-en>PostgreSQL</span><span data-ru style="display:none">PostgreSQL</span></span>
-            <span class="tag"><span data-en>Staff payroll</span><span data-ru style="display:none">Зарплата персонала</span></span>
-          </div>
-          <a class="case-btn" href="cases/gorizont/"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></a>
-        </div>
-      </div>
-
-      <div class="case-videos" style="padding:0 0 3rem;border-bottom:1px solid var(--border);">
-        <p class="case-location" style="margin-bottom:1.25rem;text-align:right;"><span data-en>Reels</span><span data-ru style="display:none">Видео</span></p>
-        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:flex-end;">
-          <div style="flex:0 0 326px;max-width:100%;">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfjasCOoeQQ/" data-instgrm-version="14" style="margin:0;max-width:326px;min-width:280px;width:100%;"></blockquote>
-          </div>
-          <div style="flex:0 0 326px;max-width:100%;">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DeLvpt_ASKb/" data-instgrm-version="14" style="margin:0;max-width:326px;min-width:280px;width:100%;"></blockquote>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-item fade-up">
-        <div>
-          <span class="case-index">02</span>
-          <p class="case-client">Ferrolend</p>
-          <p class="case-location"><span data-en></span><span data-ru style="display:none">Россия</span></p>
-        </div>
-        <div>
-          <h2 class="case-title">
-            <span data-en>A CRM with AI: from an emailed order to ready documents</span>
-            <span data-ru style="display:none">CRM с ИИ: от заявки на почте до готовых документов</span>
-          </h2>
-          <div class="result-line">
-            <span data-en>Orders from email are calculated automatically, contracts and invoices are filled in, a cross-check catches errors and managers get notifications. All in one CRM.</span>
-            <span data-ru style="display:none">Заявки с почты считаются автоматически, договоры и счета заполняются сами, сверка находит ошибки, а менеджеры получают уведомления. Всё в одной CRM.</span>
-          </div>
-          <p class="case-desc">
-            <span data-en>Orders arrive by email in any form: plain text, PDFs, photos, Excel. AI marks the details in the original text, code checks that nothing was changed or lost, and hundreds of business rules calculate the price. Retail orders are calculated automatically, and tenders are calculated together with a manager.</span>
-            <span data-ru style="display:none">Заявки приходят на почту в любом виде: текст, PDF, фото, Excel. ИИ размечает детали в исходном тексте, код проверяет, что ничего не изменено и не потеряно, а цену считают сотни бизнес-правил. Розничные заявки считаются автоматически, а тендеры считаются вместе с менеджером.</span>
-          </p>
-          <p class="case-desc">
-            <span data-en>Around it grew a CRM: a mail-sorting bot, notifications to managers, deals on a board, customer cards filled from email, contracts, estimates and invoices, supplier price comparison and a cross-check of the customer's specification against the order for production.</span>
-            <span data-ru style="display:none">Вокруг этого выросла CRM: бот-сортировщик почты, уведомления менеджерам, сделки на доске, карточки заказчиков из почты, договоры, сметы и счета, сравнение цен поставщиков и сверка спецификации заказчика с заказом на производство.</span>
-          </p>
-          <div class="case-tags">
-            <span class="tag"><span data-en>CRM</span><span data-ru style="display:none">CRM</span></span>
-            <span class="tag"><span data-en>DeepSeek</span><span data-ru style="display:none">DeepSeek</span></span>
-            <span class="tag"><span data-en>FastAPI</span><span data-ru style="display:none">FastAPI</span></span>
-            <span class="tag"><span data-en>Hundreds of pricing rules</span><span data-ru style="display:none">Сотни правил цены</span></span>
-            <span class="tag"><span data-en>Mail bot</span><span data-ru style="display:none">Почтовый бот</span></span>
-            <span class="tag"><span data-en>Document filling</span><span data-ru style="display:none">Заполнение документов</span></span>
-            <span class="tag"><span data-en>Document cross-check</span><span data-ru style="display:none">Сверка документов</span></span>
-            <span class="tag"><span data-en>Excel & PDF export</span><span data-ru style="display:none">Выгрузка в Excel и PDF</span></span>
-          </div>
-          <a class="case-btn" href="cases/ferrolend/"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></a>
-        </div>
-      </div>
-
-      <div class="case-item fade-up">
-        <div>
-          <span class="case-index">03</span>
-          <p class="case-client">Balu Kids</p>
-          <p class="case-location"><span data-en>Bali · Indonesia</span><span data-ru style="display:none">Бали · Индонезия</span></p>
-        </div>
-        <div>
-          <h2 class="case-title">
-            <span data-en>One system for a children's center</span>
-            <span data-ru style="display:none">Одна система для детского центра</span>
-          </h2>
-          <div class="result-line">
-            <span data-en>Children cards, attendance, meals, payments, staff and clubs in one app, in Russian and English.</span>
-            <span data-ru style="display:none">Карточки детей, посещаемость, питание, оплаты, персонал и кружки в одном приложении, на русском и английском.</span>
-          </div>
-          <p class="case-desc">
-            <span data-en>Every employee signs in with a personal password. Children are split into four age groups, and each child has a card with badges for allergies, meals and nap time. The app keeps attendance, meal tracking, achievements (stars) and payments, with a payment calendar for the kindergarten and for each club and a notice when someone has not paid.</span>
-            <span data-ru style="display:none">Каждый сотрудник входит под личным паролем. Дети разделены на четыре возрастные группы, у каждого ребёнка карточка с бейджами: аллергии, питание, тихий час. Приложение ведёт посещаемость, учёт питания, достижения (звёздочки) и оплаты: календарь оплат для сада и каждого кружка и уведомление, если кто-то не оплатил.</span>
-          </p>
-          <p class="case-desc">
-            <span data-en>Staff have their own cards too: who worked, who was on a transfer, who was late, plus schedules, days off and a monthly summary. Clubs, team tasks with a personal widget and a shared feed with instant Russian and English translation are in the same app.</span>
-            <span data-ru style="display:none">У персонала тоже свои карточки: кто работал, кто был на трансфере, кто опоздал, а также график, отгулы и месячная сводка. Кружки, задачи для команды с личным виджетом и общая лента с мгновенным переводом между русским и английским живут в том же приложении.</span>
-          </p>
-          <div class="case-tags">
-            <span class="tag"><span data-en>React</span><span data-ru style="display:none">React</span></span>
-            <span class="tag"><span data-en>FastAPI</span><span data-ru style="display:none">FastAPI</span></span>
-            <span class="tag"><span data-en>Bilingual RU/EN</span><span data-ru style="display:none">Двуязычное RU/EN</span></span>
-            <span class="tag"><span data-en>Payments</span><span data-ru style="display:none">Оплаты</span></span>
-            <span class="tag"><span data-en>Staff scheduling</span><span data-ru style="display:none">График персонала</span></span>
-            <span class="tag"><span data-en>Task tracking</span><span data-ru style="display:none">Задачи</span></span>
-          </div>
-          <a class="case-btn" href="cases/balu-kids/"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></a>
-        </div>
-      </div>
-
-      <div class="case-item fade-up">
-        <div>
-          <span class="case-index">04</span>
-          <p class="case-client">Little Artists · Trà Nôm Café</p>
-          <p class="case-location"><span data-en>Da Nang · Vietnam</span><span data-ru style="display:none">Дананг · Вьетнам</span></p>
-        </div>
-        <div>
-          <h2 class="case-title">
-            <span data-en>Trilingual booking system for an art class</span>
-            <span data-ru style="display:none">Трёхъязычная система записи для арт-студии</span>
-          </h2>
-          <div class="result-line">
-            <span data-en>A web form and a Telegram bot for booking art classes in three languages, with automatic pricing.</span>
-            <span data-ru style="display:none">Веб-форма и Telegram-бот для записи на занятия на трёх языках, с автоматическим расчётом цены.</span>
-          </div>
-          <p class="case-desc">
-            <span data-en>A booking system for an art studio: a web form and a Telegram bot in English, Vietnamese and Russian. Three class types with different prices are calculated automatically, and every registration goes to Google Sheets with an instant Telegram notification.</span>
-            <span data-ru style="display:none">Система записи для арт-студии: веб-форма и Telegram-бот на английском, вьетнамском и русском. Цена трёх типов занятий считается автоматически, а каждая запись попадает в Google Sheets с мгновенным уведомлением в Telegram.</span>
-          </p>
-          <div class="case-tags">
-            <span class="tag"><span data-en>Web form</span><span data-ru style="display:none">Веб-форма</span></span>
-            <span class="tag"><span data-en>Telegram bot</span><span data-ru style="display:none">Telegram-бот</span></span>
-            <span class="tag"><span data-en>3 languages</span><span data-ru style="display:none">3 языка</span></span>
-            <span class="tag"><span data-en>Google Sheets</span><span data-ru style="display:none">Google Sheets</span></span>
-          </div>
-          <a class="case-btn" href="cases/little-artists/"><span data-en>Details</span><span data-ru style="display:none">Подробнее</span></a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-wrap fade-up">
-      <h2 class="contact-heading">
-        <span data-en>Ready to automate<br>your <em>next bottleneck?</em></span>
-        <span data-ru style="display:none">Готовы убрать<br><em>ручную рутину?</em></span>
-      </h2>
-      <a href="https://t.me/aleksanderkozyrev" target="_blank" class="contact-btn">
-        <span data-en>Write on Telegram</span><span data-ru style="display:none">Написать в Telegram</span> →
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2025 Alexander Kozyrev</span>
-  <a href="https://t.me/aleksanderkozyrev" style="color:var(--gray);text-decoration:none;" target="_blank">@aleksanderkozyrev</a>
-</footer>
-
+<div class="lab"><span class="mono">05</span><h2><span data-en>What I do</span><span data-ru style="display:none">Что делаю</span></h2></div>
+<div class="svc"><a class="sv lime" href="services/order-automation/"><span class="mono">01</span><b><span data-en>Orders and quotes</span><span data-ru style="display:none">Заявки и расчёты</span></b><span class="sd"><span data-en>Orders arrive by email in any format. The system reads them, prices them by your rules and prepares the commercial offer.</span><span data-ru style="display:none">Заявки приходят на почту в любом формате. Система разбирает их, считает цену по вашим правилам и готовит коммерческое предложение.</span></span></a><a class="sv" href="services/order-automation/"><span class="mono">02</span><b><span data-en>Contracts and documents</span><span data-ru style="display:none">Договоры и документы</span></b><span class="sd"><span data-en>Contracts, estimates and invoices are filled in from the quote, customer cards are loaded from email and a cross-check catches errors.</span><span data-ru style="display:none">Договоры, сметы и счета заполняются из расчёта, карточки заказчиков загружаются из почты, а сверка находит ошибки.</span></span></a><a class="sv" href="services/telegram-bots/"><span class="mono">03</span><b><span data-en>Bots in messengers</span><span data-ru style="display:none">Боты в мессенджерах</span></b><span class="sd"><span data-en>A bot answers common questions, books, reminds and notifies your staff. In Telegram, WhatsApp and other messengers, in any language.</span><span data-ru style="display:none">Бот отвечает на частые вопросы, записывает, напоминает и уведомляет сотрудников. В Telegram, Max и других мессенджерах, на любом языке.</span></span></a><a class="sv lime" href="services/order-automation/"><span class="mono">04</span><b><span data-en>Mail and notifications</span><span data-ru style="display:none">Почта и уведомления</span></b><span class="sd"><span data-en>A bot sorts incoming mail, works out what each email is and notifies managers, for example that an order has been calculated.</span><span data-ru style="display:none">Бот разбирает входящую почту, определяет, что это за письмо, и присылает менеджерам уведомления, например о том, что заявка посчитана.</span></span></a><a class="sv" href="services/internal-systems/"><span class="mono">05</span><b><span data-en>CRM and records</span><span data-ru style="display:none">CRM и учёт</span></b><span class="sd"><span data-en>Deals on a board, client and staff cards, tasks, payments and attendance. One system instead of spreadsheets and chats.</span><span data-ru style="display:none">Сделки на доске, карточки клиентов и сотрудников, задачи, оплаты и посещаемость. Одна система вместо таблиц и чатов.</span></span></a><a class="sv" href="services/internal-systems/"><span class="mono">06</span><b><span data-en>Systems for schools and children's centers</span><span data-ru style="display:none">Системы для школ и детских центров</span></b><span class="sd"><span data-en>An electronic register and school diary, attendance, cards for children and teachers, automatic payroll.</span><span data-ru style="display:none">Электронный журнал и дневник, посещаемость, карточки детей и учителей, автоматический расчёт зарплаты.</span></span></a></div>
+<div class="lab"><span class="mono">06</span><h2><span data-en>How we work together</span><span data-ru style="display:none">Как работаем</span></h2></div>
+<div class="steps"><div><span class="mono">01</span><b><span data-en>You describe the task</span><span data-ru style="display:none">Вы описываете задачу</span></b><span data-en>Write in Telegram what you do by hand now. I ask questions to understand the details.</span><span data-ru style="display:none">Пишете в Telegram, что делаете вручную сейчас. Я задаю вопросы, чтобы понять детали.</span></div><div><span class="mono">02</span><b><span data-en>I list what the first version does</span><span data-ru style="display:none">Я описываю первую версию</span></b><span data-en>A short list of functions with a price for each. We start with the most important part.</span><span data-ru style="display:none">Короткий список функций с ценой за каждую. Начинаем с самого важного.</span></div><div><span class="mono">03</span><b><span data-en>I build and check it on real cases</span><span data-ru style="display:none">Делаю и проверяю на реальных случаях</span></b><span data-en>I set it up with your data and we check it together on a few real examples.</span><span data-ru style="display:none">Настраиваю под ваши данные, и мы вместе проверяем на нескольких реальных примерах.</span></div><div><span class="mono">04</span><b><span data-en>Launch and support</span><span data-ru style="display:none">Запуск и поддержка</span></b><span data-en>I fix bugs for free, new features are added when you need them.</span><span data-ru style="display:none">Ошибки исправляю бесплатно, новые функции добавляем по мере необходимости.</span></div></div>
+<div class="end" id="contact"><h2><span data-en>Ready to automate<br>your <em>next bottleneck?</em></span><span data-ru style="display:none">Готовы убрать<br><em>ручную рутину?</em></span></h2><a class="btn" href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener"><span data-en>Write on Telegram →</span><span data-ru style="display:none">Написать в Telegram →</span></a></div>
+<footer><span>© 2025 Alexander Kozyrev</span><a href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener">@aleksanderkozyrev</a></footer>
+<script src="assets/site.js"></script>
 <script>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
-  const burger = document.getElementById('burger');
-  burger.addEventListener('click', (e) => { e.stopPropagation(); const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) nav.classList.remove('open'); });
-  nav.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  function setLang(lang) {
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-
-    document.querySelectorAll('[data-en]').forEach(el => {
-      if (el.tagName === 'SPAN' && el.parentElement.querySelectorAll('[data-en],[data-ru]').length > 0) {
-        el.style.display = lang === 'en' ? '' : 'none';
-      } else if (!el.hasAttribute('data-ru')) {
-        el.textContent = el.getAttribute('data-en') && lang === 'en' ? el.getAttribute('data-en') : (el.getAttribute('data-ru') || el.textContent);
-      }
-    });
-
-    document.querySelectorAll('[data-ru]').forEach(el => {
-      if (el.tagName === 'SPAN' && el.parentElement.querySelectorAll('[data-en],[data-ru]').length > 0) {
-        el.style.display = lang === 'ru' ? '' : 'none';
-      }
-    });
-
-    document.querySelectorAll('p[data-en], p[data-ru], a[data-en], a[data-ru]').forEach(el => {
-      const key = lang === 'en' ? 'data-en' : 'data-ru';
-      if (el.hasAttribute(key)) el.textContent = el.getAttribute(key);
-    });
-
-    document.documentElement.lang = lang;
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-  }
-  (function () {
-    var l = 'en';
-    try { l = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'); } catch (e) {}
-    if (l === 'ru') setLang('ru');
-  })();
+/* телефоны в языке страницы */
+(function(){function f(){var l=document.documentElement.lang==='ru'?'ru':'en';document.querySelectorAll('.ph iframe').forEach(function(i){var u=i.getAttribute('src').replace(/lang=\w+/,'lang='+l);if(i.getAttribute('src')!==u)i.setAttribute('src',u);});}
+document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(f,0)})});setTimeout(f,0);})();
 </script>
-<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
