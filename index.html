@@ -122,7 +122,7 @@ footer a{color:#999;text-decoration:none}
 .cv-b{padding:16px 14px;display:flex;flex-direction:column;gap:10px}
 .cv-b i{display:block;height:46px;border-radius:12px;background:#fff;box-shadow:0 1px 0 #e3ded2}
 .cv-b i.s{height:28px;width:62%;background:color-mix(in srgb,var(--c2) 22%,#fff)}
-.deck .card[data-p="0"].ready .cover{opacity:0}
+.deck .card.live .cover{opacity:0}
 
 </style>
 </head>
@@ -164,24 +164,25 @@ var hp=document.getElementById('hp');if(!hp)return;
 var cards=[].slice.call(hp.querySelectorAll('.card')),dots=hp.querySelectorAll('.dot'),nms=hp.querySelectorAll('.nm'),n=cards.length,cur=0,busy=false,used=false;
 var order=cards.map(function(_,i){return i});
 function lang(){return document.documentElement.lang==='ru'?'ru':'en';}
-function load(i){var c=cards[i],f=c.querySelector('iframe');var u=f.getAttribute('data-src');if(u){f.onload=function(){setTimeout(function(){c.classList.add('ready')},250)};setTimeout(function(){c.classList.add('ready')},5000);f.setAttribute('src',u.replace(/lang=\w+/,'lang='+lang()));f.removeAttribute('data-src');}}
-cards.forEach(function(c){var f=c.querySelector('iframe');if(f.getAttribute('src')){f.addEventListener('load',function(){setTimeout(function(){c.classList.add('ready')},250)});setTimeout(function(){c.classList.add('ready')},4000);}});
+function mark(c){c.classList.add('ready');if(!busy&&c===cards[order[0]])c.classList.add('live');}
+function load(i){var c=cards[i],f=c.querySelector('iframe');var u=f.getAttribute('data-src');if(u){f.onload=function(){setTimeout(function(){mark(c)},250)};setTimeout(function(){mark(c)},5000);f.setAttribute('src',u.replace(/lang=\w+/,'lang='+lang()));f.removeAttribute('data-src');}}
+cards.forEach(function(c){var f=c.querySelector('iframe');if(f.getAttribute('src')){f.addEventListener('load',function(){setTimeout(function(){mark(c)},250)});setTimeout(function(){mark(c)},4000);}});
 function paint(){order.forEach(function(ci,p){cards[ci].setAttribute('data-p',Math.min(p,3));});cur=order[0];
  dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});nms.forEach(function(d,k){d.classList.toggle('on',k===cur)});}
 function user(){if(!used){used=true;hp.classList.add('used');}}
 var P3='translate(0,16px) rotate(1deg) scale(.88)',EASE='cubic-bezier(.45,.05,.3,1)',DUR=720;
-function fly(card,from,mid,to,zStart,zEnd,done){
+function fly(card,from,mid,to,zStart,zEnd,done,atMid){
  card.style.zIndex=zStart;
  var an=card.animate([{transform:from},{transform:mid,offset:.5},{transform:to}],{duration:DUR,easing:EASE});
- setTimeout(function(){card.style.zIndex=zEnd},DUR/2);
+ setTimeout(function(){card.style.zIndex=zEnd;if(atMid)atMid();},DUR/2);
  an.onfinish=function(){card.style.zIndex='';done();};
 }
-function after(){busy=false;setTimeout(function(){load(order[1]);load(order[n-1]);},80);}
+function after(){busy=false;var f=cards[order[0]];if(f.classList.contains('ready'))f.classList.add('live');setTimeout(function(){load(order[1]);load(order[n-1]);},80);}
 function step(dir){if(busy)return;busy=true;user();
- if(dir>0){var top=cards[order[0]];order.push(order.shift());load(order[0]);paint();
-  fly(top,'none','translate(-108%,6%) rotate(-12deg) scale(.92)',P3,6,0,after);}
- else{order.unshift(order.pop());var c=cards[order[0]];load(order[0]);paint();
-  fly(c,P3,'translate(108%,6%) rotate(12deg) scale(.92)','none',0,6,after);}
+ if(dir>0){var top=cards[order[0]];order.push(order.shift());load(order[0]);paint();if(cards[order[0]].classList.contains('ready'))cards[order[0]].classList.add('live');
+  fly(top,'none','translate(-108%,6%) rotate(-12deg) scale(.92)',P3,6,0,after,function(){top.classList.remove('live')});}
+ else{var old=cards[order[0]];order.unshift(order.pop());var c=cards[order[0]];load(order[0]);paint();if(c.classList.contains('ready'))c.classList.add('live');
+  fly(c,P3,'translate(108%,6%) rotate(12deg) scale(.92)','none',0,6,after,function(){old.classList.remove('live')});}
 }
 function goTo(i){if(i===cur||busy)return;var k=order.indexOf(i);if(k<=Math.ceil(n/2))step(1);else step(-1);if(order[0]!==i)setTimeout(function(){goTo(i)},760);}
 hp.querySelector('.next').onclick=function(){step(1)};hp.querySelector('.prev').onclick=function(){step(-1)};
