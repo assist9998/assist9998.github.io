@@ -63,12 +63,19 @@ footer a{color:#999;text-decoration:none}
 .ph{--k:.672}
 .pc .ph{--k:.646}
 .ph iframe{width:calc(100% / var(--k));height:calc(100% / var(--k));transform:scale(var(--k));transform-origin:0 0}
-.btn.wa{background:transparent;color:var(--ink);box-shadow:0 0 0 2px var(--ink);margin-left:10px}
-.btn.wa:hover{background:#25d366;color:var(--ink)}
-.end .btn.wa{color:var(--bg);box-shadow:0 0 0 2px var(--bg)}
-.end .btn.wa:hover{background:#25d366;color:var(--ink);box-shadow:0 0 0 2px #25d366}
-@media(max-width:520px){.btn.wa{margin:12px 0 0}}
 .doc .r span:last-child{white-space:nowrap}
+/* кнопки мессенджеров: одинаковые, в фирменных цветах */
+.msgs{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.msg{display:inline-flex;align-items:center;gap:9px;color:#fff;box-shadow:0 0 0 2px var(--ink);transition:transform .15s,box-shadow .15s}
+.btn.msg svg{flex-shrink:0}
+.btn.msg.tg{background:#229ED9}
+.btn.msg.wa{background:#1FAF55}
+.btn.msg:hover{color:#fff;transform:translate(-2px,-2px);box-shadow:0 0 0 2px var(--ink),4px 4px 0 2px var(--ink)}
+.btn.msg.tg:hover{background:#229ED9}.btn.msg.wa:hover{background:#1FAF55}
+.end .btn.msg{box-shadow:none}
+.end .btn.msg:hover{box-shadow:4px 4px 0 var(--lime)}
+.msgs .link{margin-left:10px}
+@media(max-width:520px){.msgs .btn.msg,.btn-row .btn.msg{flex:1 1 0;justify-content:center;padding-left:12px;padding-right:12px}.msgs .link{flex-basis:100%;margin:6px 0 0}.btn-row .btn.ghost{flex-basis:100%;text-align:center}}
 
 /* ---------- подстраницы (кейсы, услуги, статьи) ---------- */
 .logo{text-decoration:none}

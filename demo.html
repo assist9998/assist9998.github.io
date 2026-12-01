@@ -286,9 +286,14 @@
   footer { color:var(--gray); font-size:14px; border-top:var(--line); padding:22px 0 40px; margin-top:40px; }
   footer a { color:var(--ink); }
   .chip { white-space:normal; }
+  .msgs { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+  .cta.msg { display:inline-flex; align-items:center; gap:9px; color:#fff; margin:0; transition:transform .15s, box-shadow .15s; }
+  .cta.msg.tg, .cta.msg.tg:hover { background:#229ED9; color:#fff; }
+  .cta.msg.wa, .cta.msg.wa:hover { background:#1FAF55; color:#fff; }
+  .cta.msg:hover { transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--lime); }
+  @media (max-width:520px) { .msgs .cta.msg { flex:1 1 0; justify-content:center; padding-left:12px; padding-right:12px; } }
+  .cta-lead { font-weight:600; color:var(--white) !important; margin-top:6px; }
   .mc-head .mc-ava { display:flex; color:var(--lime); font-weight:700; font-size:15px; }
-  .cta.wa { background:transparent; color:var(--white); box-shadow:0 0 0 2px var(--white); margin-left:10px; }
-  .cta.wa:hover { background:#25d366; color:var(--ink); box-shadow:0 0 0 2px #25d366; }
   @media (max-width:760px) { nav { padding:12px 18px; } .wrap { padding:0 20px; } }
 </style>
 </head>
@@ -366,8 +371,8 @@
   <div class="wrap">
     <h2 id="aH"></h2>
     <div id="aBody"></div>
-    <a class="cta" href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener" id="aCta"></a>
-    <a class="cta wa" href="https://wa.me/79052353060" target="_blank" rel="noopener">WhatsApp</a>
+    <p id="aCta" class="cta-lead"></p>
+    <div class="msgs"><a class="cta msg tg" href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.4 4.1 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.2 14.1l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.2-1.5-4.7z"/></svg>Telegram</a><a class="cta msg wa" href="https://wa.me/79052353060" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a></div>
   </div>
 </section>
 </div>
@@ -494,8 +499,8 @@ const I18N = {
     },
     about: {
       h: 'What else the real system does',
-      body: '<ul><li>Reads emails with attachments: PDF, Excel, photos of drawings, tender files.</li><li>Code and AI work together: AI marks up the original text, code checks that nothing was changed and applies the pricing rules.</li><li>Outputs a ready quote in Excel and PDF in the customer\'s template. A manager reviews and sends it.</li><li>Sits inside a CRM: deals, stages, managers, notifications to Telegram.</li></ul><p>If your team turns incoming orders into quotes by hand, describe a few typical orders in Telegram. I will tell you honestly whether this approach fits and what the project would involve.</p>',
-      cta: 'Discuss your case in Telegram'
+      body: '<ul><li>Reads emails with attachments: PDF, Excel, photos of drawings, tender files.</li><li>Code and AI work together: AI marks up the original text, code checks that nothing was changed and applies the pricing rules.</li><li>Outputs a ready quote in Excel and PDF in the customer\'s template. A manager reviews and sends it.</li><li>Sits inside a CRM: deals, stages, managers, notifications to Telegram.</li></ul><p>If your team turns incoming orders into quotes by hand, describe a few typical orders in Telegram or WhatsApp. I will tell you honestly whether this approach fits and what the project would involve.</p>',
+      cta: 'Discuss your case:'
     },
     foot: 'No customer data. © Alexander Kozyrev. <a href="./">Back to portfolio</a>'
   },
@@ -545,8 +550,8 @@ const I18N = {
     },
     about: {
       h: 'Что ещё делает настоящая система',
-      body: '<ul><li>Читает письма с вложениями: PDF, Excel, фото чертежей, тендерные файлы.</li><li>Код и ИИ работают вместе: ИИ размечает исходный текст, код проверяет, что в нём ничего не изменилось, и применяет правила цены.</li><li>Выдаёт готовое КП в Excel и PDF по шаблону заказчика. Менеджер проверяет и отправляет сам.</li><li>Встроена в CRM: сделки, этапы, менеджеры, уведомления в Telegram.</li></ul><p>Если в вашей компании заявки превращают в КП вручную, опишите в Telegram пару типичных заявок. Я честно скажу, подходит ли такой подход и что войдёт в проект.</p>',
-      cta: 'Обсудить вашу задачу в Telegram'
+      body: '<ul><li>Читает письма с вложениями: PDF, Excel, фото чертежей, тендерные файлы.</li><li>Код и ИИ работают вместе: ИИ размечает исходный текст, код проверяет, что в нём ничего не изменилось, и применяет правила цены.</li><li>Выдаёт готовое КП в Excel и PDF по шаблону заказчика. Менеджер проверяет и отправляет сам.</li><li>Встроена в CRM: сделки, этапы, менеджеры, уведомления в Telegram.</li></ul><p>Если в вашей компании заявки превращают в КП вручную, опишите в Telegram или WhatsApp пару типичных заявок. Я честно скажу, подходит ли такой подход и что войдёт в проект.</p>',
+      cta: 'Обсудить вашу задачу:'
     },
     foot: 'Данных заказчиков нет. © Alexander Kozyrev. <a href="./">Назад в портфолио</a>'
   }
