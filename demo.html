@@ -6,7 +6,7 @@
 <title>Demo: order text to price quote | Alexander Kozyrev</title>
 <meta name="description" content="Paste a messy order. See how it is split into positions, checked and priced. Demo with a fictional price list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&family=Literata:ital,wght@1,500;1,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -205,6 +205,88 @@
     .flow-arrow { position: static; margin: 0 auto; }
     .flow-arrow span { transform: rotate(90deg); }
   }
+
+  /* ===== стиль сайта 2026-12 (как главная) ===== */
+  :root { --black:#141412; --white:#f3efe6; --gray:#615d52; --border:#cfc8b8; --mid:#ebe5d8; --accent:#141412; --accent-light:#d3f24a; --accent-mid:#141412; --lime:#d3f24a; --ink:#141412; --line:2px solid #141412; --warn-bg:#fbe9bd; --warn:#7a4f00; }
+  body { font-family:Onest,sans-serif; font-weight:400; font-size:17px; background:var(--white); }
+  em { font-family:Literata,serif; font-style:italic; font-weight:700; }
+  nav { padding:14px 28px; background:var(--white); backdrop-filter:none; border-bottom:var(--line); }
+  nav.scrolled { border-bottom-color:var(--ink); }
+  .nav-logo { font-family:Onest,sans-serif; font-weight:600; font-size:17px; }
+  .nav-right { gap:26px; }
+  .nav-link { font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink); border-bottom:2px solid transparent; }
+  .nav-link:hover { color:var(--ink); border-color:var(--ink); }
+  .lang-toggle { border:var(--line); border-radius:8px; }
+  .lang-btn { font:600 13px 'JetBrains Mono',monospace; letter-spacing:0; padding:5px 10px; color:var(--ink); }
+  .lang-btn.active { background:var(--ink); color:var(--lime); }
+  .nav-burger { border:var(--line); border-radius:8px; }
+  .nav-menu { background:var(--white); border-bottom:var(--line); box-shadow:none; padding:4px 24px 12px; }
+  .nav-menu a { text-transform:none; letter-spacing:0; font-size:17px; font-weight:600; color:var(--ink); border-bottom:1px dashed #999; }
+  .nav-menu a:last-child { color:var(--ink); }
+  .wrap { max-width:1180px; padding:0 28px; }
+  .demo-switch-wrap { padding-top:96px; }
+  .demo-switch { gap:10px; border-bottom:0; padding-bottom:4px; }
+  .demo-switch button { font-size:15px; font-weight:600; padding:10px 18px; border:var(--line); border-radius:999px; margin:0; color:var(--ink); background:#fff; }
+  .demo-switch button:hover { background:var(--lime); }
+  .demo-switch button.active { background:var(--ink); color:var(--lime); border-color:var(--ink); }
+  header.top { padding:44px 0 28px; }
+  .tag { font:400 12.5px 'JetBrains Mono',monospace; letter-spacing:.02em; text-transform:none; color:var(--ink); background:#fff; border:var(--line); border-radius:8px; padding:4px 10px; display:inline-flex; }
+  .tag::before { display:none; }
+  h1 { font-family:Onest,sans-serif; font-weight:800; font-size:clamp(34px,5vw,72px); line-height:1; letter-spacing:-.045em; max-width:15ch; }
+  h1 em { color:var(--ink); background:linear-gradient(transparent 62%,var(--lime) 62%); }
+  .lead { font-size:clamp(18px,1.6vw,21px); color:var(--ink); line-height:1.5; }
+  .note { background:#fff; border:var(--line); border-radius:12px; color:var(--ink); font-size:15px; }
+  .tabs { gap:8px; }
+  .tab { border:var(--line); color:var(--ink); font-weight:600; font-size:14px; }
+  .tab:hover { background:var(--lime); }
+  .tab.active { background:var(--ink); color:var(--lime); border-color:var(--ink); }
+  .block-title, label.field { font:600 12.5px 'JetBrains Mono',monospace; letter-spacing:.02em; text-transform:none; color:var(--ink); }
+  .mailcard, .qcard, .totalcard { border:var(--line); border-radius:16px; }
+  .mailcard { box-shadow:8px 8px 0 var(--ink); }
+  .mc-head { background:var(--lime); border-bottom:var(--line); }
+  .mc-ava { background:var(--ink); color:var(--lime); }
+  .mc-body { font-size:16px; }
+  .flow-arrow span { border:var(--line); background:var(--lime); color:var(--ink); font-weight:800; }
+  .sumbar { background:var(--ink); color:var(--white); border-radius:16px; }
+  .sumbar .sb-t { font-family:Onest,sans-serif; font-weight:800; letter-spacing:-.02em; color:var(--lime); }
+  .qc-title { font-weight:700; }
+  .qc-qty { font-family:Onest,sans-serif; font-weight:800; color:var(--ink); }
+  .chip { border-color:var(--ink); background:#fff; font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .chip.def { background:var(--warn-bg); border-color:var(--warn); }
+  .qc-price b { font-weight:800; }
+  .qcard summary { color:var(--ink); font-weight:600; text-decoration:underline; }
+  .checkcard { border:var(--line); border-radius:16px; background:var(--warn-bg); color:var(--ink); }
+  .checkcard b { font:600 12.5px 'JetBrains Mono',monospace; letter-spacing:0; text-transform:none; }
+  .manager { color:var(--ink); }
+  table { border:var(--line); }
+  th { font-family:'JetBrains Mono',monospace; letter-spacing:0; text-transform:none; color:var(--ink); }
+  tr.total td { background:var(--lime); }
+  .how { padding:60px 0 20px; border-top:var(--line); margin-top:30px; }
+  .how h2, .about h2, .school h2 { font-family:Onest,sans-serif; font-weight:800; font-size:clamp(26px,3vw,42px); letter-spacing:-.035em; line-height:1.05; }
+  .step { border:var(--line); border-radius:16px; font-size:16px; }
+  .step b { font-family:'JetBrains Mono',monospace; font-weight:600; font-size:13px; color:var(--mut,#615d52); }
+  .honest { border:var(--line); border-radius:16px; background:var(--warn-bg); color:var(--ink); font-size:16px; }
+  .about { background:var(--ink); color:var(--white); padding:80px 0; border-top:var(--line); }
+  .about p, .about ul { color:#d9d4c7; font-size:18px; }
+  .about h2 { color:var(--white); font-size:clamp(32px,4.4vw,64px); }
+  .cta { background:var(--lime); color:var(--ink); font-weight:600; border-radius:12px; padding:16px 28px; font-size:16px; }
+  .cta:hover { background:var(--white); color:var(--ink); }
+  .school p, .school ul { color:var(--ink); font-size:17px; }
+  .school ul { list-style:none; margin-left:0; }
+  .school li { position:relative; padding:8px 0 8px 28px; border-top:1px dashed #b9b2a3; }
+  .school li:first-child { border-top:0; }
+  .school li::before { content:''; position:absolute; left:0; top:15px; width:11px; height:11px; background:var(--lime); border:2px solid var(--ink); border-radius:3px; }
+  .school .small { color:var(--gray); font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+  .crm-sec { border-top:var(--line); margin-top:40px; padding-top:56px; }
+  .phone { border:10px solid var(--ink); box-shadow:14px 16px 0 var(--lime), 14px 16px 0 2px var(--ink); }
+  .inl { color:var(--ink); border-bottom:2px solid var(--lime); font-weight:600; }
+  .inl:hover { background:var(--lime); }
+  .btn { background:var(--ink); border-color:var(--ink); color:var(--lime); border-radius:12px; font-weight:600; }
+  .btn.ghost { background:transparent; color:var(--ink); }
+  footer { color:var(--gray); font-size:14px; border-top:var(--line); padding:22px 0 40px; margin-top:40px; }
+  footer a { color:var(--ink); }
+  .chip { white-space:normal; }
+  @media (max-width:760px) { nav { padding:12px 18px; } .wrap { padding:0 20px; } }
 </style>
 </head>
 <body>
@@ -343,10 +425,10 @@
   <div class="wrap">
     <div class="school-grid rev">
       <div>
-        <h2 id="aH"></h2>
-        <p id="aLead"></p>
-        <ul id="aList"></ul>
-        <p class="small" id="aNote"></p>
+        <h2 id="artH"></h2>
+        <p id="artLead"></p>
+        <ul id="artList"></ul>
+        <p class="small" id="artNote"></p>
       </div>
       <div class="phone-col">
         <div class="phone-scale"><div class="phone"><iframe id="artFrame" title="Art studio booking form demo"></iframe></div></div>
@@ -598,10 +680,10 @@ function applyLang(lang) {
   document.getElementById('bLead').textContent = t.bot.lead;
   document.getElementById('bList').innerHTML = t.bot.list.map(x => `<li>${rich(x)}</li>`).join('');
   document.getElementById('bNote').textContent = t.bot.note;
-  document.getElementById('aH').textContent = t.art.h;
-  document.getElementById('aLead').textContent = t.art.lead;
-  document.getElementById('aList').innerHTML = t.art.list.map(x => `<li>${rich(x)}</li>`).join('');
-  document.getElementById('aNote').textContent = t.art.note;
+  document.getElementById('artH').textContent = t.art.h;
+  document.getElementById('artLead').textContent = t.art.lead;
+  document.getElementById('artList').innerHTML = t.art.list.map(x => `<li>${rich(x)}</li>`).join('');
+  document.getElementById('artNote').textContent = t.art.note;
   updateSchoolFrame();
   document.getElementById('aH').innerHTML = t.about.h;
   document.getElementById('aBody').innerHTML = t.about.body;

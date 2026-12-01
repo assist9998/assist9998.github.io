@@ -21,4 +21,13 @@
   var l = 'en';
   try { l = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'); } catch (e) {}
   setLang(l);
+  function phones() {
+    var lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+    document.querySelectorAll('.ph iframe').forEach(function (f) {
+      var u = f.getAttribute('src'); if (!u) return;
+      var n = u.replace(/lang=\w+/, 'lang=' + lang); if (n !== u) f.setAttribute('src', n);
+    });
+  }
+  document.querySelectorAll('.lang-btn').forEach(function (b) { b.addEventListener('click', function () { setTimeout(phones, 0); }); });
+  phones();
 })();
