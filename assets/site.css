@@ -59,6 +59,15 @@ footer a{color:#999;text-decoration:none}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding:36px 20px 44px}.hp .tag{left:-6px}.pc{grid-template-columns:1fr;position:relative;top:0}.pc .t{padding:26px 22px}.pc .v{border-left:0;border-top:var(--line)}.svc{grid-template-columns:1fr;margin:14px 20px 0}.sv{border-left:0!important;border-top:var(--line)!important}.sv:first-child{border-top:0!important}.steps{grid-template-columns:1fr 1fr}.steps>div:nth-child(odd){border-left:0}.steps>div:nth-child(n+3){border-top:var(--line)}.bar{padding:12px 18px}.nr .nl{display:none}.nav-burger{display:inline-flex}.stack,.lab{padding-left:20px;padding-right:20px}.end,footer{padding-left:20px;padding-right:20px}}
 @media(min-width:861px){.nav-menu,.bar.open .nav-menu{display:none}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}.steps>div{border-left:0!important;border-top:var(--line)}.steps>div:first-child{border-top:0}}
+/* телефоны: экран как у iPhone (390 pt), уменьшен под рамку */
+.ph{--k:.672}
+.pc .ph{--k:.646}
+.ph iframe{width:calc(100% / var(--k));height:calc(100% / var(--k));transform:scale(var(--k));transform-origin:0 0}
+.btn.wa{background:transparent;color:var(--ink);box-shadow:0 0 0 2px var(--ink);margin-left:10px}
+.btn.wa:hover{background:#25d366;color:var(--ink)}
+.end .btn.wa{color:var(--bg);box-shadow:0 0 0 2px var(--bg)}
+.end .btn.wa:hover{background:#25d366;color:var(--ink);box-shadow:0 0 0 2px #25d366}
+@media(max-width:520px){.btn.wa{margin:12px 0 0}}
 
 /* ---------- подстраницы (кейсы, услуги, статьи) ---------- */
 .logo{text-decoration:none}
@@ -139,3 +148,4 @@ article.sec ol{margin-top:6px!important}
 .page-head.wide h1{max-width:22ch;font-size:clamp(30px,4.2vw,62px)}
 .reel-fb{display:flex;align-items:flex-end;min-height:200px;padding:20px;border:var(--line);border-radius:18px;background:var(--ink);color:var(--lime);font-weight:600;text-decoration:none}
 .reel-fb:hover{background:var(--lime);color:var(--ink)}
+.btn-row .btn.wa{margin:0}
