@@ -89,15 +89,11 @@ footer a{color:#999;text-decoration:none}
 @media(max-width:520px){.msgs .btn.msg,.btn-row .btn.msg{flex:1 1 0;justify-content:center;padding-left:12px;padding-right:12px}.msgs .link{flex-basis:100%;margin:6px 0 0}.btn-row .btn.ghost{flex-basis:100%;text-align:center}}
 /* карусель живых демо: стопка телефонов */
 .deck{position:relative;width:280px;height:520px}
-.deck .card{position:absolute;left:0;top:0;transform-origin:50% 90%;transition:transform .6s cubic-bezier(.3,.8,.25,1),opacity .4s,box-shadow .4s}
+.deck .card{position:absolute;left:0;top:0;transform-origin:50% 90%;will-change:transform;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.8,.25,1),opacity .4s,box-shadow .4s}
 .deck .card[data-p="0"]{z-index:4;transform:none}
 .deck .card[data-p="1"]{z-index:3;transform:translate(10px,8px) rotate(4deg) scale(.96);box-shadow:none;pointer-events:none}
 .deck .card[data-p="2"]{z-index:2;transform:translate(-8px,14px) rotate(-5deg) scale(.92);box-shadow:none;pointer-events:none}
 .deck .card[data-p="3"]{z-index:1;transform:translate(0,16px) rotate(1deg) scale(.88);box-shadow:none;pointer-events:none}
-.deck .card.out{animation:deckOut .7s cubic-bezier(.45,.05,.3,1) forwards;pointer-events:none}
-.deck .card.in{animation:deckIn .7s cubic-bezier(.45,.05,.3,1) forwards}
-@keyframes deckOut{0%{transform:none;z-index:5}48%{transform:translate(-78%,10%) rotate(-14deg) scale(.9);z-index:5}52%{transform:translate(-78%,10%) rotate(-14deg) scale(.9);z-index:0}100%{transform:translate(0,16px) rotate(1deg) scale(.88);z-index:0}}
-@keyframes deckIn{0%{transform:translate(0,16px) rotate(1deg) scale(.88);z-index:0}48%{transform:translate(78%,10%) rotate(14deg) scale(.9);z-index:0}52%{transform:translate(78%,10%) rotate(14deg) scale(.9);z-index:5}100%{transform:none;z-index:5}}
 .hnav{position:absolute;top:50%;margin-top:-50px;width:44px;height:44px;border-radius:50%;border:var(--line);background:#fff;font:800 24px/1 Onest,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:3px;box-shadow:3px 3px 0 var(--ink);z-index:6}
 .hnav:hover{background:var(--lime)}
 .hnav:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -173,14 +169,21 @@ cards.forEach(function(c){var f=c.querySelector('iframe');if(f.getAttribute('src
 function paint(){order.forEach(function(ci,p){cards[ci].setAttribute('data-p',Math.min(p,3));});cur=order[0];
  dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});nms.forEach(function(d,k){d.classList.toggle('on',k===cur)});}
 function user(){if(!used){used=true;hp.classList.add('used');}}
-function step(dir){if(busy)return;busy=true;user();
- if(dir>0){var top=cards[order[0]];order.push(order.shift());load(order[0]);load(order[1]);load(order[n-1]);
-  top.classList.add('out');paint();top.setAttribute('data-p','0');
-  setTimeout(function(){top.classList.remove('out');top.setAttribute('data-p',Math.min(order.indexOf(cards.indexOf(top)),3));busy=false;},700);}
- else{order.unshift(order.pop());var c=cards[order[0]];load(order[0]);load(order[n-1]);c.classList.add('in');paint();
-  setTimeout(function(){c.classList.remove('in');busy=false;},700);}
+var P3='translate(0,16px) rotate(1deg) scale(.88)',EASE='cubic-bezier(.45,.05,.3,1)',DUR=720;
+function fly(card,from,mid,to,zStart,zEnd,done){
+ card.style.zIndex=zStart;
+ var an=card.animate([{transform:from},{transform:mid,offset:.5},{transform:to}],{duration:DUR,easing:EASE});
+ setTimeout(function(){card.style.zIndex=zEnd},DUR/2);
+ an.onfinish=function(){card.style.zIndex='';done();};
 }
-function goTo(i){if(i===cur||busy)return;var k=order.indexOf(i);if(k<=Math.ceil(n/2))step(1);else step(-1);if(order[0]!==i)setTimeout(function(){goTo(i)},720);}
+function after(){busy=false;setTimeout(function(){load(order[1]);load(order[n-1]);},80);}
+function step(dir){if(busy)return;busy=true;user();
+ if(dir>0){var top=cards[order[0]];order.push(order.shift());load(order[0]);paint();
+  fly(top,'none','translate(-108%,6%) rotate(-12deg) scale(.92)',P3,6,0,after);}
+ else{order.unshift(order.pop());var c=cards[order[0]];load(order[0]);paint();
+  fly(c,P3,'translate(108%,6%) rotate(12deg) scale(.92)','none',0,6,after);}
+}
+function goTo(i){if(i===cur||busy)return;var k=order.indexOf(i);if(k<=Math.ceil(n/2))step(1);else step(-1);if(order[0]!==i)setTimeout(function(){goTo(i)},760);}
 hp.querySelector('.next').onclick=function(){step(1)};hp.querySelector('.prev').onclick=function(){step(-1)};
 dots.forEach(function(d){d.onclick=function(){user();goTo(+d.dataset.i)}});
 var x0=null;hp.addEventListener('pointerdown',function(e){x0=e.clientX});hp.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)step(dx<0?1:-1);});
