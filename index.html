@@ -87,6 +87,25 @@ footer a{color:#999;text-decoration:none}
 .end .btn.msg:hover{box-shadow:4px 4px 0 var(--lime)}
 .msgs .link{margin-left:10px}
 @media(max-width:520px){.msgs .btn.msg,.btn-row .btn.msg{flex:1 1 0;justify-content:center;padding-left:12px;padding-right:12px}.msgs .link{flex-basis:100%;margin:6px 0 0}.btn-row .btn.ghost{flex-basis:100%;text-align:center}}
+/* карусель живых демо на первом экране */
+.hp .ph{position:relative}
+.slides{display:flex;height:100%;transition:transform .45s cubic-bezier(.4,.1,.2,1)}
+.slide{flex:0 0 100%;height:100%;overflow:hidden}
+.hnav{position:absolute;top:50%;margin-top:-50px;width:44px;height:44px;border-radius:50%;border:var(--line);background:#fff;font:800 24px/1 Onest,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:3px;box-shadow:3px 3px 0 var(--ink);z-index:3}
+.hnav:hover{background:var(--lime)}
+.hnav.prev{left:-26px}.hnav.next{right:-26px}
+.hctl{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;touch-action:pan-y}
+.names{position:relative;height:22px;min-width:220px;text-align:center}
+.nm{position:absolute;left:0;right:0;font-weight:700;font-size:16px;opacity:0;transform:translateY(6px);transition:.3s}
+.nm.on{opacity:1;transform:none}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer;transition:.2s}
+.dot.on{background:var(--ink);width:26px;border-radius:6px}
+.hand{position:absolute;right:-30px;top:50%;margin-top:-8px;pointer-events:none;z-index:4;animation:tapme 2.2s ease-in-out infinite;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
+@keyframes tapme{0%,100%{transform:translate(18px,14px) rotate(-12deg)}45%{transform:translate(0,0) rotate(-12deg)}55%{transform:translate(0,0) rotate(-12deg) scale(.88)}70%{transform:translate(4px,4px) rotate(-12deg)}}
+.hp.used .hand{display:none}
+.hp .tag{bottom:110px}
+@media(max-width:860px){.hnav.prev{left:-14px}.hnav.next{right:-14px}.hand{right:-16px}}
 
 </style>
 </head>
@@ -99,7 +118,13 @@ footer a{color:#999;text-decoration:none}
 <h1><span data-en>Your business runs.<br><em>Even when you're resting.</em></span><span data-ru style="display:none">Ваш бизнес работает.<br><em>Даже когда вы отдыхаете.</em></span></h1>
 <p><span data-en>I build systems that take the routine off your team: answering client questions, booking, handling orders and quotes, documents, records and notifications.</span><span data-ru style="display:none">Строю системы, которые снимают с команды рутину: общение с клиентами и ответы на частые вопросы, запись, разбор заявок и расчёты, документы, учёт и уведомления.</span></p>
 <div class="msgs"><a class="btn msg tg" href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.4 4.1 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.2 14.1l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.2-1.5-4.7z"/></svg>Telegram</a><a class="btn msg wa" href="https://wa.me/79052353060" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a><a class="link" href="#proj"><span data-en>See projects</span><span data-ru style="display:none">Смотреть проекты</span></a></div></div>
-<div class="hp"><div class="ph"><iframe loading="lazy" src="https://assist9998.github.io/school-demo/index.html?embed=1&amp;lang=ru" data-src-name="index.html" title="school"></iframe></div><div class="tag mono"><span data-en>live demo, tap it</span><span data-ru style="display:none">живое демо, нажимайте</span></div></div></div>
+<div class="hp" id="hp">
+<div class="ph"><div class="slides"><div class="slide"><iframe src="https://assist9998.github.io/school-demo/index.html?embed=1&amp;lang=ru" title="School"></iframe></div><div class="slide"><iframe data-src="https://assist9998.github.io/school-demo/kids.html?embed=1&amp;lang=ru" title="Children's center"></iframe></div><div class="slide"><iframe data-src="https://assist9998.github.io/school-demo/ferro.html?embed=1&amp;lang=ru" title="Order to quote"></iframe></div><div class="slide"><iframe data-src="https://assist9998.github.io/school-demo/art.html?embed=1&amp;lang=ru" title="Art studio booking"></iframe></div></div></div>
+<button class="hnav prev" aria-label="Previous demo">‹</button><button class="hnav next" aria-label="Next demo">›</button>
+<div class="tag mono"><span data-en>live demo, tap it</span><span data-ru style="display:none">живое демо, нажимайте</span></div>
+<div class="hand" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="#fff" stroke="#141412" stroke-width="1.4" stroke-linejoin="round" d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3l.1-1.2a1.6 1.6 0 0 1 3.2.2v1.3a1.6 1.6 0 0 1 3.1.3v1.1a1.5 1.5 0 0 1 2.9.4v4.2c0 3.3-2.6 6-5.9 6h-2.2c-1.8 0-3.4-.8-4.5-2.2l-3.6-4.6a1.6 1.6 0 0 1 2.4-2.1L9 15z"/></svg></div>
+<div class="hctl"><div class="names"><span class="nm on"><span data-en>School</span><span data-ru style="display:none">Школа</span></span><span class="nm"><span data-en>Children's center</span><span data-ru style="display:none">Детский центр</span></span><span class="nm"><span data-en>Order to quote</span><span data-ru style="display:none">Расчёт КП</span></span><span class="nm"><span data-en>Art studio booking</span><span data-ru style="display:none">Запись в арт-студию</span></span></div><div class="dots"><button class="dot on" data-i="0" aria-label="School"></button><button class="dot" data-i="1" aria-label="Children's center"></button><button class="dot" data-i="2" aria-label="Order to quote"></button><button class="dot" data-i="3" aria-label="Art studio booking"></button></div></div>
+</div></div>
 <div class="lab" id="proj"><span class="mono">01—04</span><h2><span data-en>Work</span><span data-ru style="display:none">Проекты</span></h2></div>
 <div class="stack">
 <div class="pc c1"><div class="t"><div><div class="mono">01 · Gorizont Education Centre · <span data-en>Da Nang & Nha Trang · Vietnam</span><span data-ru style="display:none">Дананг и Нячанг · Вьетнам</span></div><h3><span data-en>One system for a school and a kindergarten</span><span data-ru style="display:none">Одна система для школы и детского сада</span></h3><p><span data-en>It started as a chatbot for parents and grew into a system: bookings, attendance, the teachers' register, payroll, grades and a school diary. One database.</span><span data-ru style="display:none">Началось с чат-бота для родителей и выросло в систему: запись, посещаемость, журнал учителей, зарплата, оценки и школьный дневник. Одна база данных.</span></p></div><a class="go" href="cases/gorizont/"><span data-en>Details →</span><span data-ru style="display:none">Подробнее →</span></a></div><div class="v"><div class="ph"><iframe loading="lazy" src="https://assist9998.github.io/school-demo/index.html?embed=1&amp;lang=ru" data-src-name="index.html" title="school"></iframe></div></div></div>
@@ -116,5 +141,18 @@ footer a{color:#999;text-decoration:none}
 <div class="end" id="contact"><h2><span data-en>Ready to automate<br>your <em>next bottleneck?</em></span><span data-ru style="display:none">Готовы убрать<br><em>ручную рутину?</em></span></h2><div class="msgs"><a class="btn msg tg" href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.4 4.1 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.2 14.1l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.2-1.5-4.7z"/></svg>Telegram</a><a class="btn msg wa" href="https://wa.me/79052353060" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</a></div></div>
 <footer><span>© 2025 Alexander Kozyrev</span><a href="https://t.me/aleksanderkozyrev" target="_blank" rel="noopener">@aleksanderkozyrev</a></footer>
 <script src="assets/site.js"></script>
+<script>
+(function(){var hp=document.getElementById('hp');if(!hp)return;var tr=hp.querySelector('.slides'),sl=hp.querySelectorAll('.slide'),dots=hp.querySelectorAll('.dot'),nms=hp.querySelectorAll('.nm'),n=sl.length,cur=0,touched=false;
+function lang(){return document.documentElement.lang==='ru'?'ru':'en';}
+function load(i){var f=sl[i].querySelector('iframe');var u=f.getAttribute('data-src');if(u){f.setAttribute('src',u.replace(/lang=\w+/,'lang='+lang()));f.removeAttribute('data-src');}}
+function go(i){cur=(i+n)%n;load(cur);tr.style.transform='translateX(-'+(cur*100)+'%)';dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});nms.forEach(function(d,k){d.classList.toggle('on',k===cur)});load((cur+1)%n);}
+function user(){if(!touched){touched=true;hp.classList.add('used');}}
+hp.querySelector('.prev').onclick=function(){user();go(cur-1)};hp.querySelector('.next').onclick=function(){user();go(cur+1)};
+dots.forEach(function(d){d.onclick=function(){user();go(+d.dataset.i)}});
+var x0=null;hp.addEventListener('pointerdown',function(e){x0=e.clientX});hp.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){user();go(cur+(dx<0?1:-1));}});
+setTimeout(function(){load(1)},2500);
+})();
+</script>
+
 </body>
 </html>

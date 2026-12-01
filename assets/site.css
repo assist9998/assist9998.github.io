@@ -76,6 +76,25 @@ footer a{color:#999;text-decoration:none}
 .end .btn.msg:hover{box-shadow:4px 4px 0 var(--lime)}
 .msgs .link{margin-left:10px}
 @media(max-width:520px){.msgs .btn.msg,.btn-row .btn.msg{flex:1 1 0;justify-content:center;padding-left:12px;padding-right:12px}.msgs .link{flex-basis:100%;margin:6px 0 0}.btn-row .btn.ghost{flex-basis:100%;text-align:center}}
+/* карусель живых демо на первом экране */
+.hp .ph{position:relative}
+.slides{display:flex;height:100%;transition:transform .45s cubic-bezier(.4,.1,.2,1)}
+.slide{flex:0 0 100%;height:100%;overflow:hidden}
+.hnav{position:absolute;top:50%;margin-top:-50px;width:44px;height:44px;border-radius:50%;border:var(--line);background:#fff;font:800 24px/1 Onest,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:3px;box-shadow:3px 3px 0 var(--ink);z-index:3}
+.hnav:hover{background:var(--lime)}
+.hnav.prev{left:-26px}.hnav.next{right:-26px}
+.hctl{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;touch-action:pan-y}
+.names{position:relative;height:22px;min-width:220px;text-align:center}
+.nm{position:absolute;left:0;right:0;font-weight:700;font-size:16px;opacity:0;transform:translateY(6px);transition:.3s}
+.nm.on{opacity:1;transform:none}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer;transition:.2s}
+.dot.on{background:var(--ink);width:26px;border-radius:6px}
+.hand{position:absolute;right:-30px;top:50%;margin-top:-8px;pointer-events:none;z-index:4;animation:tapme 2.2s ease-in-out infinite;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
+@keyframes tapme{0%,100%{transform:translate(18px,14px) rotate(-12deg)}45%{transform:translate(0,0) rotate(-12deg)}55%{transform:translate(0,0) rotate(-12deg) scale(.88)}70%{transform:translate(4px,4px) rotate(-12deg)}}
+.hp.used .hand{display:none}
+.hp .tag{bottom:110px}
+@media(max-width:860px){.hnav.prev{left:-14px}.hnav.next{right:-14px}.hand{right:-16px}}
 
 /* ---------- подстраницы (кейсы, услуги, статьи) ---------- */
 .logo{text-decoration:none}
