@@ -177,3 +177,8 @@ article.sec ol{margin-top:6px!important}
 .reel-fb{display:flex;align-items:flex-end;min-height:200px;padding:20px;border:var(--line);border-radius:18px;background:var(--ink);color:var(--lime);font-weight:600;text-decoration:none}
 .reel-fb:hover{background:var(--lime);color:var(--ink)}
 .btn-row .btn.wa{margin:0}
+
+/* 2026-12-22 скриншоты и видео в кейсах */
+.shot{margin:22px 0 6px}
+.shot img,.shot video{display:block;width:100%;height:auto;border:1px solid rgba(20,20,18,.18);border-radius:12px;background:#fff}
+.shot figcaption{font-size:14px;line-height:1.45;opacity:.7;margin-top:8px}
