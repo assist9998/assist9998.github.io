@@ -26,7 +26,8 @@
 
   // связанную услугу ставим сразу после стека
   var dark = secs.filter(function (s) { return s.querySelector('.tagrow') && !s.querySelector('.callout'); })[0];
-  var rel = secs.filter(function (s) { return s.querySelectorAll('.card').length === 1; })[0];
+  var rel = secs.filter(function (s) { var h = s.querySelector('h2'); return h && /Связанн|Related/.test(h.textContent) && s.querySelector('.card'); })[0];
+  var relMany = rel && rel.querySelectorAll('.card').length > 1;
   if (dark && rel && !isService) { dark.after(rel); secs = [].slice.call(main.querySelectorAll(':scope > section.sec')); }
 
   var role = secs.map(function (s, i) {
@@ -41,8 +42,8 @@
     if (i === 0) return 'task s2';
     if (i === 1) return shortList(s, 80) ? 'tiles s4' : 's4';
     if (/выросло/.test(s.querySelector('h2') ? s.querySelector('h2').textContent : '')) return 'tl';
-    if (s === dark) return rel ? 'dark s4' : 'dark';
-    if (s === rel) return 'rel s2';
+    if (s === dark) return rel && !relMany ? 'dark s4' : 'dark';
+    if (s === rel) return relMany ? 'rel' : 'rel s2';
     if (!s.querySelector('h2') && s.querySelector('.callout')) return 'callonly mini';
     if (s.querySelector('.shot, .reels, strong, table')) return n > 500 ? 'lft' : 'plain';
     if (n < 330) return 'mini';
